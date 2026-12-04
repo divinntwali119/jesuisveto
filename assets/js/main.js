@@ -448,6 +448,112 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach(r => io.observe(r));
   } else reveals.forEach(r => r.classList.add("is-visible"));
 
+  /* ---------- Confirmation avant d'appeler, d'écrire ou de quitter le site ---------- */
+  const LEAVE_ICONS = {
+    tel: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    wa: '<path d="M3 21l1.65-4.6A9 9 0 1 1 7.6 19.35L3 21z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3.5 0-7.2-3.7-7.2-7.2l1.7-.5 1 2L9 10z"/>',
+    out: '<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>'
+  };
+  const SHARE_NAMES = { facebook: "Facebook", whatsapp: "WhatsApp", x: "X", linkedin: "LinkedIn" };
+
+  const describeLink = a => {
+    const href = a.getAttribute("href") || "";
+    if (!href || href === "#") return null;
+    if (href.startsWith("tel:")) {
+      const num = decodeURIComponent(href.slice(4));
+      const shown = /\d/.test(a.textContent) ? a.textContent.trim() : num;
+      return { icon: "tel", title: "Appeler JE SUIS VÉTO ?", detail: shown, text: "Votre téléphone va lancer l'appel.", ok: "Appeler" };
+    }
+    if (href.startsWith("mailto:")) {
+      return { icon: "mail", title: "Écrire un e-mail ?", detail: decodeURIComponent(href.slice(7).split("?")[0]), text: "Votre messagerie va s'ouvrir avec notre adresse.", ok: "Écrire" };
+    }
+    if (a.dataset.share) {
+      const n = SHARE_NAMES[a.dataset.share] || "ce réseau";
+      return { icon: a.dataset.share === "whatsapp" ? "wa" : "out", title: `Partager sur ${n} ?`, detail: "", text: `${n} va s'ouvrir dans un nouvel onglet pour partager cette page.`, ok: "Partager" };
+    }
+    if (a.hasAttribute("data-wa") || a.hasAttribute("data-wa-result") || /(^|\/\/)(wa\.me|api\.whatsapp\.com)/.test(href)) {
+      return { icon: "wa", title: "Continuer sur WhatsApp ?", detail: "", text: "WhatsApp va s'ouvrir avec un message déjà rédigé pour JE SUIS VÉTO. Vous pourrez le relire avant de l'envoyer.", ok: "Ouvrir WhatsApp" };
+    }
+    if (/^https?:/i.test(href)) {
+      let host = "";
+      try { host = new URL(href).hostname.replace(/^www\./, ""); } catch (_) { return null; }
+      if (host === location.hostname.replace(/^www\./, "")) return null;
+      return { icon: "out", title: "Quitter le site ?", detail: host, text: "Ce lien ouvre un autre site, qui n'appartient pas à JE SUIS VÉTO.", ok: "Continuer" };
+    }
+    return null;
+  };
+
+  const leave = document.createElement("div");
+  leave.className = "leave";
+  leave.hidden = true;
+  leave.innerHTML = `
+    <div class="leave-box" role="dialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-text">
+      <div class="leave-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></div>
+      <h2 id="leave-title"></h2>
+      <p class="leave-detail"></p>
+      <p id="leave-text" class="leave-text"></p>
+      <div class="leave-actions">
+        <button type="button" class="leave-btn leave-btn--cancel">Annuler</button>
+        <button type="button" class="leave-btn leave-btn--ok"></button>
+      </div>
+    </div>`;
+  document.body.appendChild(leave);
+  const leaveBox = leave.querySelector(".leave-box");
+  const leaveOk = leave.querySelector(".leave-btn--ok");
+  let pending = null, lastFocus = null;
+
+  const closeLeave = () => {
+    leave.classList.remove("is-open");
+    document.body.classList.remove("leave-open");
+    setTimeout(() => { if (!leave.classList.contains("is-open")) leave.hidden = true; }, 250);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    pending = null;
+  };
+  const openLeave = (a, info) => {
+    pending = a; lastFocus = a;
+    leave.querySelector(".leave-icon svg").innerHTML = LEAVE_ICONS[info.icon];
+    leave.querySelector("#leave-title").textContent = info.title;
+    const det = leave.querySelector(".leave-detail");
+    det.textContent = info.detail; det.hidden = !info.detail;
+    leave.querySelector("#leave-text").textContent = info.text;
+    leaveOk.textContent = info.ok;
+    leave.hidden = false;
+    document.body.classList.add("leave-open");
+    requestAnimationFrame(() => { leave.classList.add("is-open"); leaveOk.focus({ preventScroll: true }); });
+  };
+
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || leave.contains(a)) return;
+    const info = describeLink(a);
+    if (!info) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openLeave(a, info);
+  }, true);
+
+  leave.querySelector(".leave-btn--cancel").addEventListener("click", closeLeave);
+  leave.addEventListener("click", e => { if (!leaveBox.contains(e.target)) closeLeave(); });
+  leaveOk.addEventListener("click", () => {
+    if (!pending) return;
+    const href = pending.href, newTab = pending.target === "_blank";
+    closeLeave();
+    if (newTab) window.open(href, "_blank", "noopener");
+    else location.href = href;
+  });
+  document.addEventListener("keydown", e => {
+    if (leave.hidden) return;
+    if (e.key === "Escape") closeLeave();
+    if (e.key === "Tab") {           // garder le focus dans la fenêtre
+      const f = [...leave.querySelectorAll("button")];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
   /* ---------- Boutons : remplissage puis changement de page en douceur ---------- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PRESSABLE = ".btn, .svc-book, .nav > a, .nav-contact a";
