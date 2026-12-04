@@ -1330,3 +1330,16 @@ input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: n
 .doc-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5rem; color: var(--ink); }
 .doc-lead { margin: 0; font-size: clamp(1rem, 1.8vw, 1.1rem); color: var(--ink-soft); max-width: 640px; }
 .doc-body { padding-top: clamp(28px, 4vw, 52px); }
+
+/* ---------- Pages juridiques : présentation de document (sans formes ni lignes) ---------- */
+.doc-head { border-bottom: 0; padding-bottom: 0; }
+.doc-head .container, .legal-layout { width: min(100% - 2.5rem, 760px); }
+.legal-layout { display: block; }
+.legal-toc { position: static; background: none; border-radius: 0; padding: 0; max-height: none; overflow: visible; margin-bottom: 2.2rem; font-size: .98rem; }
+.legal-toc strong { font-size: 1.05rem; }
+.legal-toc ol { margin-top: .5rem; gap: .25rem; }
+.legal-toc a { font-weight: 600; color: var(--green-700); }
+.legal h2 { border-top: 0; padding-top: 0; margin-top: 2rem; }
+.legal th, .legal td { border: 0; padding: .45rem 1.2rem .45rem 0; }
+.legal th { background: none; }
+.ph { background: none; color: inherit; padding: 0; border-radius: 0; font-weight: 400; font-style: italic; font-size: inherit; }
