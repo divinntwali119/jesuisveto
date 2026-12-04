@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=40">
+<link rel="stylesheet" href="assets/css/style.css?v=44">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -134,7 +134,14 @@ def head(title, desc, active, page="index.html"):
 <header class="header">
   <div class="container">
     {logo()}
-    <nav class="nav" id="menu" aria-label="Menu principal">{nav}<a href="rendez-vous.html" class="btn btn--primary nav-cta">Prendre rendez-vous</a></nav>
+    <nav class="nav" id="menu" aria-label="Menu principal"><p class="nav-label">Menu</p>{nav}<div class="nav-extra">
+      <a href="rendez-vous.html" class="btn btn--primary nav-cta">Prendre rendez-vous</a>
+      <div class="nav-contact">
+        <a href="tel:{PHONE_TEL}">{I("phone")}<span><small>Appeler</small>{PHONE}</span></a>
+        <a data-wa>{I("wa")}<span><small>Écrire</small>WhatsApp</span></a>
+      </div>
+      <p class="nav-hours">{I("clock")} Lun – Sam : 8h – 18h</p>
+    </div></nav>
     <div class="header-cta">
       <a href="rendez-vous.html" class="btn btn--primary">{I("cal")} Prendre rendez-vous</a>
       <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
@@ -232,7 +239,7 @@ def foot():
   </div>
 </div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=31" defer></script>
+<script src="assets/js/main.js?v=32" defer></script>
 </body>
 </html>
 '''
@@ -799,11 +806,6 @@ team = page_hero("Notre équipe", "Des professionnels qualifiés et passionnés,
       <h2>Dr Dewey MUKAMBA</h2>
       <p class="founder-role">Fondateur et médecin vétérinaire</p>
       <p>À l'origine de JE SUIS VÉTO, le Docteur Dewey MUKAMBA a fait un choix simple : aller vers les animaux plutôt que d'attendre qu'ils viennent au cabinet. Il porte la vision d'un service vétérinaire mobile, accessible et professionnel, d'abord à Kinshasa puis dans d'autres villes de la RDC.</p>
-      <ul class="founder-facts">
-        <li>{I("steth")}<span><strong>Médecine vétérinaire</strong>Animaux de compagnie et d'élevage</span></li>
-        <li>{I("van")}<span><strong>Soins mobiles</strong>À domicile et sur les sites d'élevage</span></li>
-        <li>{I("pin")}<span><strong>Kinshasa</strong>Et bientôt d'autres villes de la RDC</span></li>
-      </ul>
       <blockquote class="founder-quote">« Les soins vétérinaires viennent jusqu'à vous. »<cite>La promesse de JE SUIS VÉTO</cite></blockquote>
       <div class="founder-actions">
         <a href="fondateur.html" class="btn btn--primary">Lire sa biographie</a>

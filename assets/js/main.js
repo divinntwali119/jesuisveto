@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hdr = document.querySelector(".header");
   if (toggle && nav && hdr) {
     const setOpen = open => {
-      if (open) nav.style.setProperty("--nav-top", Math.max(0, hdr.getBoundingClientRect().bottom) + "px");
+      if (open) document.documentElement.style.setProperty("--nav-top", Math.max(0, hdr.getBoundingClientRect().bottom) + "px");
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -31,6 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
     nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    // Toucher le fond assombri ferme le menu
+    document.addEventListener("click", e => {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
     });
