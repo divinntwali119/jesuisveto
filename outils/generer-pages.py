@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=52">
+<link rel="stylesheet" href="assets/css/style.css?v=54">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -713,7 +713,6 @@ services = page_hero("Nos services", "Consultations, vaccination, soins, dressag
 </section>
 <section class="section section--soft">
   <div class="container">{svc_detail}
-    <div class="notice reveal">{I("info")}<div><strong>Tarifs et conditions :</strong> les tarifs dépendent du service, du nombre d'animaux et de la distance. Ils vous sont communiqués lors de notre appel de confirmation.</div></div>
   </div>
 </section>
 '''
@@ -724,7 +723,6 @@ opts = lambda xs: "".join(f'<option>{x}</option>' for x in xs)
 rdv = page_hero("Prendre rendez-vous", "Remplissez ce formulaire : notre équipe vous rappelle pour confirmer l'intervention.", P["hero2"], "Prendre rendez-vous") + f'''
 <section class="section section--soft">
   <div class="container" style="max-width:880px">
-    <div class="notice">{I("info")}<div><strong>Bon à savoir :</strong> l'envoi de ce formulaire ne vaut pas rendez-vous confirmé. Notre équipe vous contacte pour confirmer la date et l'heure. <strong>En cas d'urgence</strong>, appelez-nous directement au <a href="tel:{PHONE_TEL}">{PHONE}</a>. Voir aussi nos <a href="conditions-intervention.html">conditions d'intervention</a>.</div></div>
     <div class="form-card">
       <form data-form="rendez-vous" data-success="#rdv-ok" novalidate>
         <fieldset>
@@ -881,7 +879,6 @@ blog = page_hero("Conseils et actualités", "Conseils pratiques pour vos animaux
     <div class="filters" data-filter-group="#articles" data-search="#q" data-empty="#no-article">{filters}</div>
     <div class="grid grid-3" id="articles">{article_cards(ARTICLES)}</div>
     <p class="empty-msg" id="no-article">Aucun article ne correspond à votre recherche.</p>
-    <div class="notice mt-2">{I("info")}<div>Les contenus médicaux publiés sont validés par un vétérinaire de l'équipe. Ils ne remplacent pas une consultation.</div></div>
   </div>
 </section>
 '''
@@ -955,7 +952,6 @@ act = page_hero("Nos activités", "Nos interventions et campagnes sur le terrain
   <div class="container">
     <div class="filters" data-filter-group="#gallery">{"".join(f'<button class="filter-btn{" is-active" if k == "all" else ""}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{l}</button>' for k, l in gfil)}</div>
     <div class="gallery" id="gallery">{gal_html}</div>
-    <div class="notice mt-2">{I("info")}<div>Toute photo montrant des personnes ou des propriétés identifiables est publiée avec leur autorisation.</div></div>
   </div>
 </section>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">

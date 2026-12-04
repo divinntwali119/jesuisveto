@@ -263,7 +263,6 @@ def build(ctx):
 <section class="section">
   <div class="container" style="max-width:860px">
     {faq_html}
-    <div class="notice mt-2">{I("info")}<div>Vous ne trouvez pas votre réponse ? <a href="contact.html">Contactez-nous</a> ou écrivez-nous sur <a data-wa>WhatsApp</a>.</div></div>
   </div>
 </section>
 '''
