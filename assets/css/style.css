@@ -218,7 +218,8 @@ ul { padding-left: 1.2em; }
 .hero-dots button.is-active { width: 30px; background: #fff; }
 @media (max-width: 700px) {
   .hero-slide::after { background: linear-gradient(0deg, rgba(15,61,42,.88) 15%, rgba(15,61,42,.6) 60%, rgba(15,61,42,.45)); }
-  .hero-slide { align-items: flex-start; padding: 56px 0 96px; }
+  .hero { min-height: 76vh; min-height: 76svh; }
+  .hero-slide { align-items: flex-start; padding: 56px 0 72px; }
   .hero-dots { bottom: 22px; }
   .hero-arrow { display: none; }
 }
@@ -1300,4 +1301,25 @@ input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: n
   .post-cover { width: 100%; }
   .post-cover img { border-radius: 0; aspect-ratio: 4 / 3; }
   .post-cta .btn { width: 100%; }
+}
+
+
+/* ---------- Page Contact ---------- */
+.contact-hours { padding: 1.8rem; margin-bottom: 1.6rem; }
+.contact-socials { margin-top: 1.4rem; }
+@media (max-width: 620px) {
+  /* Moyens de contact : grille 2 × 2 compacte, sans cadre */
+  .features--contact { grid-template-columns: 1fr 1fr; gap: 1.6rem .9rem; }
+  .features--contact .feature-icon { width: 56px; height: 56px; margin-bottom: .6rem; }
+  .features--contact .feature-icon svg { width: 26px; height: 26px; stroke-width: 1.7; }
+  .features--contact .feature h3 { font-size: .98rem; margin-bottom: .15rem; }
+  .features--contact .feature p { font-size: .84rem; line-height: 1.45; margin: 0; }
+  .features--contact .feature a { overflow-wrap: anywhere; }
+  /* Horaires : liste simple, sans carte */
+  .contact-hours { padding: 0; margin: 2.2rem 0 1.4rem; border: 0; box-shadow: none; background: none; }
+  .contact-hours h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .contact-hours .hours li { font-size: .92rem; }
+  .contact-socials { justify-content: center; margin-top: 1.2rem; }
+  .form-card h2 { font-size: 1.35rem !important; margin-bottom: .3rem; }
+  .form-card > .muted { font-size: .9rem; margin-bottom: 1rem; }
 }

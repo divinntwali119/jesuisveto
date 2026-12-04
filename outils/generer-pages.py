@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=56">
+<link rel="stylesheet" href="assets/css/style.css?v=57">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -1068,7 +1068,7 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
       </div>
     </div>
     <div class="reveal">
-      <div class="card" style="padding:1.8rem;margin-bottom:1.6rem">
+      <div class="card contact-hours">
         <h3>{I("clock", "").replace('<svg', '<svg style="width:22px;height:22px;vertical-align:-4px;color:var(--green-600)"')} Horaires</h3>
         <ul class="hours">
           <li><span>Lundi – Vendredi</span><strong>8h – 18h</strong></li>
@@ -1077,7 +1077,7 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
         </ul>
       </div>
       {embed("https://www.openstreetmap.org/export/embed.html?bbox=15.25%2C-4.35%2C15.35%2C-4.29&amp;layer=mapnik", "Carte de Kinshasa", 300)}
-      <div class="socials" style="margin-top:1.4rem">
+      <div class="socials contact-socials">
         <a href="#" aria-label="Facebook" style="background:var(--green-700)">{I("fb")}</a>
         <a href="#" aria-label="Instagram" style="background:var(--green-700)">{I("ig")}</a>
         <a href="#" aria-label="TikTok" style="background:var(--green-700)">{I("tt")}</a>
