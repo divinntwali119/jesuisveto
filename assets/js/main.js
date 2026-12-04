@@ -488,6 +488,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  /* ---------- Barre de lecture (page article) ---------- */
+  const bar = document.querySelector(".read-progress span");
+  const post = document.querySelector(".post-body");
+  if (bar && post) {
+    let ticking = false;
+    const update = () => {
+      const r = post.getBoundingClientRect();
+      const total = r.height - innerHeight * .6;
+      const p = Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / Math.max(1, total)));
+      bar.style.transform = `scaleX(${p})`;
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   /* ---------- Année du pied de page ---------- */
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 });

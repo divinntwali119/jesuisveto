@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=54">
+<link rel="stylesheet" href="assets/css/style.css?v=56">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -240,7 +240,7 @@ def foot():
   </div>
 </div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=34" defer></script>
+<script src="assets/js/main.js?v=35" defer></script>
 </body>
 </html>
 '''
@@ -722,7 +722,7 @@ write("services.html", "Nos services — JE SUIS VÉTO", "Consultations à domic
 opts = lambda xs: "".join(f'<option>{x}</option>' for x in xs)
 rdv = page_hero("Prendre rendez-vous", "Remplissez ce formulaire : notre équipe vous rappelle pour confirmer l'intervention.", P["hero2"], "Prendre rendez-vous") + f'''
 <section class="section section--soft">
-  <div class="container" style="max-width:880px">
+  <div class="container">
     <div class="form-card">
       <form data-form="rendez-vous" data-success="#rdv-ok" novalidate>
         <fieldset>
@@ -885,45 +885,56 @@ blog = page_hero("Conseils et actualités", "Conseils pratiques pour vos animaux
 write("conseils.html", "Conseils et actualités — JE SUIS VÉTO", "Conseils vétérinaires pratiques : vaccination, vermifugation, alimentation, chaleur, éducation du chiot, biosécurité en élevage.", blog)
 
 # ------------------------------------------------------------------ ARTICLE (modèle)
-art = f'''<section class="page-hero">
-  <img src="{U(P['beagle'], 1600)}" alt="">
-  <div class="container">
-    <div class="breadcrumb"><a href="index.html">Accueil</a> / <a href="conseils.html">Conseils</a> / Chiens</div>
-    <span class="tag" style="background:#fff">Chiens</span>
-    <h1 style="margin-top:.6rem">Pourquoi vacciner son chien chaque année ?</h1>
-    <p>12 novembre 2026 · Par l'équipe JE SUIS VÉTO · 4 min de lecture</p>
-  </div>
-</section>
-<section class="section">
-  <div class="container">
-    <article class="article">
-      <img class="article-cover" src="{U(P['beagle'], 1400)}" alt="Un beagle">
-      <p>La vaccination est l'un des gestes les plus importants pour protéger la santé de votre chien. Elle lui permet de développer des défenses contre des maladies graves, parfois mortelles, et limite leur propagation aux autres animaux.</p>
-      <h2>Contre quelles maladies ?</h2>
-      <p>Le programme de vaccination est défini par le vétérinaire selon l'âge, le mode de vie et l'environnement de l'animal. Il cible notamment :</p>
-      <ul>
-        <li>la rage, maladie mortelle et transmissible à l'homme ;</li>
-        <li>la maladie de Carré ;</li>
-        <li>la parvovirose, particulièrement dangereuse pour les chiots ;</li>
-        <li>l'hépatite de Rubarth et la leptospirose.</li>
-      </ul>
-      <h2>À quel âge commencer ?</h2>
-      <p>La primovaccination débute généralement chez le chiot de quelques semaines, avec plusieurs injections espacées. Des rappels réguliers sont ensuite nécessaires pour maintenir la protection tout au long de la vie.</p>
-      <h2>Le vétérinaire vient chez vous</h2>
-      <p>Avec JE SUIS VÉTO, la vaccination se fait à domicile : moins de stress pour votre chien, et un carnet de santé tenu à jour par notre équipe.</p>
-      <div class="author-box"><img src="{U(P['dr'], 200)}" alt=""><div><strong>Équipe JE SUIS VÉTO</strong><p>Article rédigé et validé par nos vétérinaires.</p></div></div>
-      <div class="share"><strong>Partager :</strong>
-        <a data-share="facebook" aria-label="Partager sur Facebook">{I("fb")}</a>
+art = f'''<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post">
+  <header class="post-head">
+    <nav class="post-crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><a href="conseils.html">Conseils</a><span>/</span>Chiens</nav>
+    <div class="post-tags"><span class="art-news">Actualités</span><span class="post-cat">Chiens</span></div>
+    <h1>Pourquoi vacciner son chien chaque année&nbsp;?</h1>
+    <p class="post-lead">Les vaccins protègent votre chien contre des maladies graves, parfois mortelles. Voici ce qu'il faut savoir pour bien le protéger toute sa vie.</p>
+    <div class="post-meta">
+      <img src="{U(P['dr'], 120)}" alt="">
+      <div><strong>Équipe JE SUIS VÉTO</strong><span><time datetime="2026-11-12">12 novembre 2026</time> · 4 min de lecture</span></div>
+    </div>
+  </header>
+  <figure class="post-cover">
+    <img src="{U(P['beagle'], 1600)}" alt="Un beagle en bonne santé">
+  </figure>
+  <div class="post-body">
+    <p>La vaccination est l'un des gestes les plus importants pour protéger la santé de votre chien. Elle lui permet de développer des défenses contre des maladies graves, parfois mortelles, et limite leur propagation aux autres animaux.</p>
+    <h2>Contre quelles maladies&nbsp;?</h2>
+    <p>Le programme de vaccination est défini par le vétérinaire selon l'âge, le mode de vie et l'environnement de l'animal. Il cible notamment&nbsp;:</p>
+    <ul>
+      <li>la rage, maladie mortelle et transmissible à l'homme&nbsp;;</li>
+      <li>la maladie de Carré&nbsp;;</li>
+      <li>la parvovirose, particulièrement dangereuse pour les chiots&nbsp;;</li>
+      <li>l'hépatite de Rubarth et la leptospirose.</li>
+    </ul>
+    <h2>À quel âge commencer&nbsp;?</h2>
+    <p>La primovaccination débute généralement chez le chiot de quelques semaines, avec plusieurs injections espacées. Des rappels réguliers sont ensuite nécessaires pour maintenir la protection tout au long de la vie.</p>
+    <blockquote>Un rappel oublié, c'est une protection qui diminue&nbsp;: gardez le carnet de santé à portée de main.</blockquote>
+    <h2>Le vétérinaire vient chez vous</h2>
+    <p>Avec JE SUIS VÉTO, la vaccination se fait à domicile&nbsp;: moins de stress pour votre chien, et un carnet de santé tenu à jour par notre équipe.</p>
+
+    <div class="post-cta">
+      <p><strong>Votre chien doit être vacciné&nbsp;?</strong> Un vétérinaire se déplace chez vous.</p>
+      <a href="rendez-vous.html?service=Vaccination%20et%20pr%C3%A9vention" class="btn btn--primary">Prendre rendez-vous</a>
+    </div>
+
+    <footer class="post-foot">
+      <div class="share"><strong>Partager</strong>
         <a data-share="whatsapp" aria-label="Partager sur WhatsApp">{I("wa")}</a>
+        <a data-share="facebook" aria-label="Partager sur Facebook">{I("fb")}</a>
         <a data-share="x" aria-label="Partager sur X">{I("xsoc")}</a>
         <a data-share="linkedin" aria-label="Partager sur LinkedIn">{I("in")}</a>
       </div>
-    </article>
+      <a href="conseils.html" class="post-back">← Tous les conseils</a>
+    </footer>
   </div>
-</section>
+</article>
 <section class="section section--soft">
   <div class="container">
-    <div class="section-head"><h2>Articles similaires</h2></div>
+    <div class="section-head"><h2>À lire aussi</h2></div>
     <div class="grid grid-3">{article_cards(ARTICLES[2:4] + ARTICLES[5:6])}</div>
   </div>
 </section>
@@ -996,7 +1007,7 @@ part = page_hero("Partenariats", "Travaillons ensemble pour la santé animale en
   </div>
 </section>
 <section class="section section--soft">
-  <div class="container" style="max-width:880px">
+  <div class="container">
     <div class="section-head"><h2>Proposer un partenariat</h2></div>
     <div class="form-card">
       <form data-form="partenariat" data-success="#part-ok" novalidate>
