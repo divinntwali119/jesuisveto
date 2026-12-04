@@ -27,7 +27,6 @@ def build(ctx):
     <aside class="legal-toc" aria-label="Sommaire"><strong>Sommaire</strong><ol>{toc}</ol></aside>
     <article class="article legal">
       <p class="updated">Dernière mise à jour : {MAJ}</p>
-      <div class="notice">{I("info")}<div><strong>Document à faire valider :</strong> ce texte est un modèle. Les mentions entre crochets doivent être complétées, et l'ensemble relu par un juriste avant la mise en ligne.</div></div>
       {body}{extra}
     </article>
   </div>
@@ -90,6 +89,7 @@ def build(ctx):
 <p>Le site ne propose pas de compte utilisateur, n'utilise pas d'outil de mesure d'audience et n'affiche pas de publicité. L'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date et heure, page consultée) pour assurer la sécurité et le bon fonctionnement du site.</p>'''),
         ("finalites", "Finalités et bases du traitement", '''<ul>
   <li><strong>Traiter votre demande d'intervention</strong> et vous recontacter pour confirmer, reprogrammer ou annuler : sur la base de votre consentement et des mesures préalables à la prestation que vous demandez.</li>
+  <li><strong>Traiter vos commandes de produits</strong> passées sur WhatsApp ou par téléphone (confirmation, paiement, livraison) : sur la base du contrat de vente.</li>
   <li><strong>Répondre à vos messages</strong> et étudier les propositions de partenariat : sur la base de votre consentement.</li>
   <li><strong>Assurer le suivi</strong> de l'intervention réalisée (conseils, rappels convenus avec vous).</li>
   <li><strong>Respecter nos obligations légales</strong>, notamment comptables et professionnelles.</li>
@@ -99,7 +99,7 @@ def build(ctx):
 <ul>
   <li>le service de réception des formulaires : {ph("nom du service retenu")} ;</li>
   <li>l'hébergeur du site ;</li>
-  <li>WhatsApp (Meta), si vous choisissez de nous transmettre votre demande par ce canal. Dans ce cas, la politique de confidentialité de WhatsApp s'applique également.</li>
+  <li>WhatsApp (Meta), si vous choisissez de nous transmettre une demande ou une commande par ce canal. Dans ce cas, la politique de confidentialité de WhatsApp s'applique également.</li>
 </ul>'''),
         ("transferts", "Transferts hors de la RDC", "<p>Certains prestataires techniques (hébergement, réception des formulaires, messagerie) peuvent stocker les données en dehors de la République démocratique du Congo, notamment aux États-Unis ou dans l'Union européenne. Nous choisissons des prestataires qui offrent des garanties de sécurité et de confidentialité adaptées.</p>"),
         ("conservation", "Durée de conservation", f'''<table>
@@ -145,8 +145,7 @@ def build(ctx):
     <tr><td>Polices de caractères</td><td>Google Fonts</td><td>Afficher la police du site. Votre adresse IP est transmise à Google ; aucun cookie n'est déposé.</td><td>—</td><td>Non (affichage)</td></tr>
     <tr><td>Images d'illustration provisoires</td><td>Unsplash</td><td>Afficher des photos. Votre adresse IP est transmise au fournisseur.</td><td>—</td><td>Non (affichage)</td></tr>
   </tbody>
-</table></div>
-<p class="muted">Avant la mise en ligne définitive, les polices et les images seront hébergées directement sur le site, ce qui supprimera ces transmissions.</p>'''),
+</table></div>'''),
         ("gerer", "Gérer vos choix", '''<p>Vous pouvez modifier vos choix à tout moment, depuis le lien « Gérer les cookies » en bas de chaque page ou avec le bouton ci-dessous. Votre accord est redemandé tous les 6 mois.</p>
 <p><button type="button" class="btn btn--primary" data-cookie-open>Modifier mes choix</button></p>
 <p>Vous pouvez aussi configurer votre navigateur pour bloquer ou supprimer les cookies. Le site reste utilisable sans cookie, mais la carte interactive ne s'affichera pas.</p>'''),
@@ -162,6 +161,7 @@ def build(ctx):
         ("acces", "Accès au site", "<p>Le site est accessible gratuitement à tout utilisateur disposant d'un accès à Internet. Les frais de connexion restent à sa charge. JE SUIS VÉTO s'efforce de maintenir le site accessible, mais peut l'interrompre pour maintenance ou pour des raisons indépendantes de sa volonté, sans que sa responsabilité puisse être engagée.</p>"),
         ("demandes", "Demandes d'intervention", '''<p>Le formulaire de rendez-vous permet d'envoyer une <strong>demande</strong> d'intervention. L'envoi d'une demande ne constitue pas un rendez-vous confirmé. La date et l'heure sont confirmées par l'équipe de JE SUIS VÉTO après un échange avec vous.</p>
 <p>Les conditions applicables aux interventions (tarifs, annulation, déroulement) sont décrites dans les <a href="conditions-intervention.html">conditions d'intervention</a>.</p>'''),
+        ("commandes", "Commandes de produits", '<p>Le site présente un catalogue de produits. Il ne permet pas de payer en ligne : les commandes se font sur WhatsApp ou par téléphone, et ne sont définitives qu\'après confirmation par JE SUIS VÉTO. Elles sont régies par les <a href="conditions-vente.html">conditions de vente</a>.</p>'),
         ("urgences", "Urgences", f"<p>Le site et ses formulaires ne sont pas un service d'urgence. En cas d'urgence vitale pour votre animal, appelez-nous directement au {tel}.</p>"),
         ("contenus", "Contenus informatifs", "<p>Les articles et conseils publiés sur le site ont une vocation informative et générale. Ils sont validés par un vétérinaire de l'équipe, mais ne remplacent en aucun cas une consultation, un diagnostic ou un traitement adapté à votre animal.</p>"),
         ("utilisateur", "Engagements de l'utilisateur", "<p>L'utilisateur s'engage à fournir des informations exactes dans les formulaires, à ne pas utiliser le site à des fins illicites ou frauduleuses, à ne pas envoyer de demandes abusives ou au nom d'un tiers sans son accord, et à ne pas porter atteinte au fonctionnement du site.</p>"),
@@ -205,6 +205,23 @@ def build(ctx):
         ("droit", "Droit applicable", "<p>Les présentes conditions sont soumises au droit de la République démocratique du Congo. En cas de litige, une solution amiable sera recherchée avant toute action devant les juridictions compétentes de Kinshasa.</p>"),
     ])
 
+    # ------------------------------------------------------------ Conditions de vente
+    legal("conditions-vente.html", "Conditions de vente",
+          "Comment commander nos produits et comment se passent le paiement et la livraison.",
+          "Conditions de vente des produits JE SUIS VÉTO : commande sur WhatsApp, prix, paiement, livraison, produits vétérinaires et retours.", [
+        ("champ", "Champ d'application", '<p>Les présentes conditions s\'appliquent à la vente des produits présentés dans le <a href="produits.html">catalogue</a> de JE SUIS VÉTO : aliments pour animaux de compagnie, produits d\'hygiène, produits vétérinaires, aliments pour bétail et accessoires.</p>'),
+        ("catalogue", "Catalogue et disponibilité", "<p>Le catalogue en ligne présente les produits proposés. Les photos sont non contractuelles. La disponibilité de chaque produit est confirmée au moment de la commande.</p>"),
+        ("commande", "Commande", f'''<p>Le site ne propose pas de paiement en ligne. Pour commander, le client clique sur « Commander » : la conversation s'ouvre sur le compte WhatsApp Business de JE SUIS VÉTO avec un message prérempli. Il peut aussi nous contacter au {tel}.</p>
+<p>La commande est définitive lorsque JE SUIS VÉTO a confirmé au client le prix, la disponibilité, le mode de paiement et les modalités de livraison ou de retrait, et que le client a accepté ces éléments.</p>'''),
+        ("prix", "Prix", f"<p>Les prix sont communiqués sur demande et confirmés avant chaque commande, en {ph('devise : francs congolais et/ou dollars américains')}. Les frais de livraison éventuels sont indiqués séparément.</p>"),
+        ("paiement", "Paiement", f"<p>Moyens de paiement acceptés : {ph('ex. espèces, mobile money (M-Pesa, Orange Money, Airtel Money)')}. Moment du paiement : {ph('ex. à la livraison, ou à la commande pour les produits commandés spécialement')}. Un reçu est remis au client.</p>"),
+        ("livraison", "Livraison et retrait", f"<p>Livraison : {ph('communes desservies, délais et frais de livraison')}. Retrait : {ph('lieu et horaires de retrait, s’il y en a')}. Le client vérifie la commande à la réception et signale immédiatement tout produit manquant ou endommagé.</p>"),
+        ("veterinaire", "Produits vétérinaires", "<p>Certains produits vétérinaires (médicaments, antiparasitaires, vermifuges…) ne sont délivrés qu'après l'avis d'un vétérinaire de l'équipe. Celui-ci peut demander des informations sur l'animal (espèce, poids, âge, état de santé) ou proposer une consultation. JE SUIS VÉTO peut refuser une commande si le produit ne convient pas à l'animal. Les conseils d'utilisation donnés doivent être respectés.</p>"),
+        ("retours", "Retours et réclamations", f"<p>Retours acceptés : {ph('conditions de retour ou d’échange, ex. produit non ouvert sous 48 h')}. Pour des raisons d'hygiène et de sécurité, les produits vétérinaires et les aliments ouverts ne sont ni repris ni échangés. Toute réclamation peut être adressée à {mail} ou au {tel}.</p>"),
+        ("donnees", "Données personnelles", '<p>Les informations échangées pour une commande (nom, téléphone, adresse de livraison) servent uniquement à la traiter. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>'),
+        ("droit", "Droit applicable", "<p>Les présentes conditions sont soumises au droit de la République démocratique du Congo. En cas de litige, une solution amiable sera recherchée avant toute action devant les juridictions compétentes de Kinshasa.</p>"),
+    ])
+
     # ------------------------------------------------------------ FAQ
     FAQ = [
         ("Rendez-vous", [
@@ -223,6 +240,13 @@ def build(ctx):
         ("Tarifs et paiement", [
             ("Combien coûte une intervention ?", "Le tarif dépend du service, du nombre d'animaux et du lieu. Il vous est communiqué avant la confirmation du rendez-vous."),
             ("Comment puis-je payer ?", f"{ph('moyens de paiement, ex. espèces, mobile money')}. Un reçu vous est remis."),
+        ]),
+        ("Produits et commandes", [
+            ("Quels produits vendez-vous ?", 'Des aliments pour chiens et chats, des shampoings et produits d\'hygiène, des produits vétérinaires, des aliments pour bétail et des accessoires. Voir le <a href="produits.html">catalogue</a>.'),
+            ("Comment commander un produit ?", "Cliquez sur « Commander » sous le produit : WhatsApp s'ouvre avec un message déjà rédigé. Indiquez la quantité et envoyez-le. Notre équipe vous confirme le prix, la disponibilité et la livraison."),
+            ("Puis-je payer en ligne ?", "Non. Le paiement se fait directement avec notre équipe, selon les moyens convenus lors de la commande."),
+            ("Livrez-vous ?", f"{ph('zones, délais et frais de livraison')}"),
+            ("Faut-il une ordonnance pour les produits vétérinaires ?", 'Certains produits ne sont délivrés qu\'après avis d\'un vétérinaire de l\'équipe. Voir nos <a href="conditions-vente.html#veterinaire">conditions de vente</a>.'),
         ]),
         ("Zones", [
             ("Intervenez-vous dans ma commune ?", 'Consultez la <a href="zones.html">liste des zones desservies</a>. Si votre commune n\'y figure pas, contactez-nous : nous étudions chaque demande.'),
@@ -247,14 +271,15 @@ def build(ctx):
 
     # ------------------------------------------------------------ Plan du site
     groups = [
-        ("Le cabinet", [("index.html", "Accueil"), ("a-propos.html", "À propos"), ("equipe.html", "Notre équipe"), ("partenariats.html", "Partenariats")]),
+        ("Le cabinet", [("index.html", "Accueil"), ("a-propos.html", "À propos"), ("equipe.html", "Notre équipe"), ("fondateur.html", "Le fondateur"), ("partenariats.html", "Partenariats")]),
         ("Services", [("services.html", "Nos services"), ("rendez-vous.html", "Prendre rendez-vous"), ("zones.html", "Zones d'intervention"), ("conditions-intervention.html", "Conditions d'intervention")]),
-        ("Ressources", [("conseils.html", "Conseils & santé animale"), ("activites.html", "Nos activités"), ("faq.html", "Questions fréquentes"), ("contact.html", "Contact")]),
+        ("Produits", [("produits.html", "Nos produits"), ("conditions-vente.html", "Conditions de vente")]),
+        ("Ressources", [("conseils.html", "Conseils et actualités"), ("activites.html", "Nos activités"), ("faq.html", "Questions fréquentes"), ("contact.html", "Contact")]),
         ("Informations légales", [("mentions-legales.html", "Mentions légales"), ("cgu.html", "Conditions générales d'utilisation"), ("confidentialite.html", "Politique de confidentialité"), ("cookies.html", "Politique de cookies")]),
     ]
     plan = page_hero("Plan du site", "Toutes les pages du site JE SUIS VÉTO.", P["clinic"], "Plan du site") + '<section class="section"><div class="container"><div class="grid grid-4">'
     for g, links in groups:
-        plan += f'<div class="value"><h3>{g}</h3><ul class="sitemap-list">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links) + "</ul></div>"
+        plan += f'<div class="sitemap-col"><h3>{g}</h3><ul class="sitemap-list">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links) + "</ul></div>"
     plan += "</div></div></section>"
     write("plan-du-site.html", "Plan du site — JE SUIS VÉTO", "Plan du site JE SUIS VÉTO : toutes les pages.", plan)
 
@@ -281,9 +306,9 @@ def build(ctx):
     pages = ["index.html", "a-propos.html", "services.html", "rendez-vous.html", "equipe.html", "conseils.html",
              "article.html", "activites.html", "zones.html", "partenariats.html", "contact.html", "faq.html",
              "conditions-intervention.html", "mentions-legales.html", "cgu.html", "confidentialite.html",
-             "cookies.html", "plan-du-site.html"]
+             "cookies.html", "plan-du-site.html", "produits.html", "conditions-vente.html", "fondateur.html"]
     urls = "".join(
-        f'  <url><loc>{DOMAIN}/{"" if p == "index.html" else p}</loc><lastmod>2026-12-04</lastmod><priority>{"1.0" if p == "index.html" else "0.8" if p in ("services.html", "rendez-vous.html") else "0.5"}</priority></url>\n'
+        f'  <url><loc>{DOMAIN}/{"" if p == "index.html" else p}</loc><lastmod>2026-12-04</lastmod><priority>{"1.0" if p == "index.html" else "0.8" if p in ("services.html", "rendez-vous.html", "produits.html") else "0.5"}</priority></url>\n'
         for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

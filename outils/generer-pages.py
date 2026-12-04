@@ -8,7 +8,7 @@ def U(pid, w=900, h=None):
 P = dict(
     hero1="1516734212186-a967f81ad0d7", hero2="1628009368231-7bb7cfcb0def", hero3="1500595046743-cd271d694d30",
     surgery="1551601651-2a8555f1a136", clinic="1629909613654-28e377c37b09", women_dog="1559599101-f09722fb4948",
-    dr="1622253692010-333f2da6031d", vet_f="1594824476967-48c8b964273f", vet_m="1612531386530-97286d97c2d2",
+    dr="1622253692010-333f2da6031d", vet_m3="1537368910025-700350fe46c7", staff="1531384441138-2736e62e0919", vet_f="1594824476967-48c8b964273f", vet_m="1612531386530-97286d97c2d2",
     vet_m2="1612349317150-e413f6a5b16d", beagle="1543466835-00a7907e9de1", cat_blue="1574158622682-e40e69881006",
     dog_sea="1530281700549-e82e7bf110d6", food="1589924691995-400dc9ecc119", chicken="1548550023-2bdb3c5beed7",
     puppies="1525253086316-d0c936c814f8", corgi="1597633425046-08f5110420b5", kittens="1570018144715-43110363d70a",
@@ -39,7 +39,7 @@ def I(name, cls=""):
       "steth": '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
       "bone": '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
       "food": '<path d="M3 11h18a0 0 0 0 1 0 0 9 9 0 0 1-18 0 0 0 0 0 1 0 0Z"/><path d="M7 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M17 7c0-1.5 1-2 1-3.5"/>',
-      "barn": '<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6M3 21h18M10 10h4"/>',
+      "barn": '<path d="M3 21V10l9-7 9 7v11"/><path d="M3 21h18M8 21v-7h8v7M8 14l8 7M16 14l-8 7"/>',
       "mega": '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
       "van": '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/><path d="M8 8v4M6 10h4"/>',
       "award": '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
@@ -71,8 +71,8 @@ PHONE_TEL = "+243000000000"
 EMAIL = "contact@votre-domaine.cd"
 
 NAV = [
-  ("index.html", "Accueil"), ("a-propos.html", "À propos"), ("services.html", "Nos services"),
-  ("equipe.html", "Notre équipe"), ("conseils.html", "Conseils"), ("activites.html", "Nos activités"),
+  ("index.html", "Accueil"), ("a-propos.html", "À propos"), ("services.html", "Services"), ("produits.html", "Produits"),
+  ("equipe.html", "Équipe"), ("conseils.html", "Conseils"), ("activites.html", "Activités"),
   ("zones.html", "Zones"), ("partenariats.html", "Partenariats"), ("contact.html", "Contact"),
 ]
 
@@ -97,7 +97,7 @@ def head(title, desc, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=39">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -159,6 +159,7 @@ def foot():
         <ul>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="services.html">Nos services</a></li>
+          <li><a href="produits.html">Nos produits</a></li>
           <li><a href="equipe.html">Notre équipe</a></li>
           <li><a href="activites.html">Nos activités</a></li>
           <li><a href="partenariats.html">Partenariats</a></li>
@@ -168,7 +169,7 @@ def foot():
         <h4>Utile</h4>
         <ul>
           <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
-          <li><a href="conseils.html">Conseils &amp; santé animale</a></li>
+          <li><a href="conseils.html">Conseils et actualités</a></li>
           <li><a href="zones.html">Zones d'intervention</a></li>
           <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -190,6 +191,7 @@ def foot():
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="cgu.html">CGU</a>
         <a href="conditions-intervention.html">Conditions d'intervention</a>
+        <a href="conditions-vente.html">Conditions de vente</a>
         <a href="confidentialite.html">Confidentialité</a>
         <a href="cookies.html">Cookies</a>
         <button type="button" class="link-btn" data-cookie-open>Gérer les cookies</button>
@@ -213,7 +215,7 @@ def foot():
   </div>
 </div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=5" defer></script>
+<script src="assets/js/main.js?v=30" defer></script>
 </body>
 </html>
 '''
@@ -242,7 +244,8 @@ def embed(src, title, height=420, cls=""):
 
 def write(name, title, desc, body):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-        f.write(head(title, desc, name if name != "article.html" else "conseils.html") + body + foot())
+        active = {"article.html": "conseils.html", "fondateur.html": "equipe.html"}.get(name, name)
+        f.write(head(title, desc, active) + body + foot())
 
 # ------------------------------------------------------------------ données
 SERVICES = [
@@ -258,6 +261,8 @@ TEAM = [
   (P["vet_f"], "Nom à compléter", "Vétérinaire", "Biographie courte à fournir et valider par le client.", "Spécialité à préciser"),
   (P["vet_m"], "Nom à compléter", "Éducateur canin", "Biographie courte à fournir et valider par le client.", "Dressage et comportement"),
   (P["vet_m2"], "Nom à compléter", "Assistant vétérinaire", "Biographie courte à fournir et valider par le client.", "Soins et suivi"),
+  (P["vet_m3"], "Nom à compléter", "Vétérinaire — élevages", "Biographie courte à fournir et valider par le client.", "Santé du bétail"),
+  (P["staff"], "Nom à compléter", "Responsable produits et commandes", "Biographie courte à fournir et valider par le client.", "Conseil et commandes"),
 ]
 ARTICLES = [
   ("vaccination-chien", P["beagle"], "chiens", "Chiens", "Pourquoi vacciner son chien chaque année ?", "Les vaccins protègent votre chien contre des maladies graves et parfois mortelles. Voici le calendrier à connaître.", "12 nov. 2026"),
@@ -269,51 +274,165 @@ ARTICLES = [
 ]
 COMMUNES_OK = ["Gombe", "Ngaliema", "Limete", "Lingwala", "Kintambo", "Barumbu", "Kinshasa", "Kasa-Vubu", "Bandalungwa", "Kalamu", "Lemba", "Mont-Ngafula"]
 COMMUNES_REQ = ["Bumbu", "Kimbanseke", "Kisenso", "Makala", "Maluku", "Masina", "Matete", "Ndjili", "Ngaba", "Ngiri-Ngiri", "Nsele", "Selembao"]
+# Les 24 communes de Kinshasa, regroupées par district
+DISTRICTS = [
+  ("Lukunga", ["Barumbu", "Gombe", "Kinshasa", "Kintambo", "Lingwala", "Mont-Ngafula", "Ngaliema"]),
+  ("Funa", ["Bandalungwa", "Bumbu", "Kalamu", "Kasa-Vubu", "Makala", "Ngiri-Ngiri", "Selembao"]),
+  ("Mont-Amba", ["Kisenso", "Lemba", "Limete", "Matete", "Ngaba"]),
+  ("Tshangu", ["Kimbanseke", "Maluku", "Masina", "Ndjili", "Nsele"]),
+]
 
-def service_cards(link=True):
-    out = ""
-    for ic, t, d, pub in SERVICES:
-        out += f'''<article class="card service-card reveal">
-  <div class="service-icon">{I(ic)}</div>
-  <h3>{t}</h3>
-  <p class="muted">{d}</p>
-  {f'<a href="services.html" class="link-more">En savoir plus {I("arrow")}</a>' if link else ''}
-</article>'''
-    return out
+def zone_finder(uid):
+    """Bloc « Trouver ma commune » : recherche avec suggestions, onglets par district,
+    communes cliquables et réponse immédiate."""
+    tabs = f'<button type="button" class="zf-tab is-active" data-district="all" aria-pressed="true">Toutes <small>{len(COMMUNES_OK) + len(COMMUNES_REQ)}</small></button>'
+    chips = ""
+    for name, communes in DISTRICTS:
+        n_ok = sum(c in COMMUNES_OK for c in communes)
+        tabs += f'<button type="button" class="zf-tab" data-district="{name}" aria-pressed="false">{name} <small>{n_ok}/{len(communes)}</small></button>'
+        for c in communes:
+            st = "ok" if c in COMMUNES_OK else "req"
+            chips += f'<button type="button" class="zf-chip is-{st}" data-commune="{c}" data-status="{st}" data-district="{name}">{I("pin")}<span>{c}</span></button>'
+    return f'''<div class="zf" data-zone-finder>
+  <div class="zf-search">
+    <p class="zf-kicker">Trouver ma commune</p>
+    <p class="zf-help">Tapez le nom de votre commune ou cliquez dessus dans la liste.</p>
+    <div class="zf-field">
+      {I("search")}
+      <label for="{uid}" class="sr-only">Nom de votre commune</label>
+      <input id="{uid}" type="text" autocomplete="off" spellcheck="false" placeholder="Ex. Gombe, Limete, Masina…"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{uid}-list">
+      <button type="button" class="zf-clear" aria-label="Effacer" hidden>{I("x")}</button>
+      <ul class="zf-suggest" id="{uid}-list" role="listbox" hidden></ul>
+    </div>
+    <div class="zf-result" aria-live="polite">
+      <div class="zf-empty">{I("pin")}<p>Le résultat s'affichera ici.</p></div>
+    </div>
+  </div>
+  <div class="zf-list">
+    <div class="zf-tabs" role="group" aria-label="Filtrer par district">{tabs}</div>
+    <div class="zf-legend"><span><i class="ok"></i> Desservie régulièrement</span><span><i class="req"></i> Non desservie (sur demande)</span></div>
+    <div class="zf-chips">{chips}</div>
+  </div>
+</div>'''
 
-def team_cards(n):
+SERVICE_IMGS = ["hero1", "beagle", "hero2", "corgi", "food", "hero3"]
+SERVICE_SHORT = [
+  "Un vétérinaire vient examiner et soigner votre animal chez vous, sans le stress du transport.",
+  "Vaccins, déparasitage et prévention adaptés à l'espèce, à l'âge et au mode de vie.",
+  "Soins courants, petites plaies et contrôles réguliers après traitement.",
+  "Obéissance, propreté et sociabilisation pour une relation sereine avec votre chien.",
+  "Conseils sur la ration, l'hygiène et l'habitat pour le bien-être de vos animaux.",
+  "Visites sur site, suivi des troupeaux et basses-cours, biosécurité.",
+]
+SERVICE_META = [
+  (["Chiens", "Chats"], "Particuliers", "À domicile · Sur rendez-vous"),
+  (["Compagnie", "Élevage"], "Prévention", "À domicile ou sur site"),
+  (["Soins", "Suivi"], "Suivi", "Contrôles réguliers"),
+  (["Chiens", "Tous âges"], "Éducation", "Séances à domicile"),
+  (["Nutrition", "Hygiène"], "Conseil", "Pour tous les animaux"),
+  (["Fermes", "Élevages"], "Professionnels", "Sur site d'élevage"),
+]
+
+def service_photo_cards():
+    from urllib.parse import quote
     out = ""
-    for img, name, role, bio, spec in TEAM[:n]:
-        out += f'''<article class="card team-card reveal">
-  <div class="card-media"><span class="team-badge">{I("steth")}</span><img src="{U(img, 600)}" alt="Photo de {name} (à remplacer)" loading="lazy"></div>
-  <div class="card-body">
-    <h3>{name}</h3>
-    <div class="team-role">{role}</div>
-    <p>{bio}</p>
-    <span class="tag">{spec}</span>
+    for i, ((ic, t, d, pub), img, short, (tags, badge, meta)) in enumerate(zip(SERVICES, SERVICE_IMGS, SERVICE_SHORT, SERVICE_META)):
+        tags_html = "".join(f'<span class="svc-chip">{x}</span>' for x in tags)
+        out += f'''<article class="svc-card reveal">
+  <a href="services.html#service-{i+1}" class="svc-media" aria-label="{t}">
+    <img src="{U(P[img], 700)}" alt="" loading="lazy">
+    <div class="svc-chips">{tags_html}</div>
+    <span class="svc-chip svc-chip--icon">{I(ic)}</span>
+  </a>
+  <div class="svc-body">
+    <div class="svc-head">
+      <h3><a href="services.html#service-{i+1}">{t}</a></h3>
+      <span class="svc-badge">{badge}</span>
+    </div>
+    <p class="svc-meta">{meta}</p>
+    <p class="svc-desc">{short}</p>
+    <div class="svc-foot">
+      <span class="svc-price">Sur rendez-vous</span>
+      <a href="rendez-vous.html?service={quote(t)}" class="svc-book">Réserver <span class="svc-book-arrow">{I("arrow")}</span></a>
+    </div>
   </div>
 </article>'''
     return out
 
+def team_carousel():
+    cards = ""
+    for i, (img, name, role, bio, spec) in enumerate(TEAM):
+        cards += f'''<figure class="tc-card" data-index="{i}">
+  <div class="tc-photo">
+    <img src="{U(img, 500)}" alt="Photo de {name} (à remplacer)" loading="lazy">
+    <div class="tc-social">
+      <a href="#" aria-label="Facebook de {name}" tabindex="-1">{I("fb")}</a>
+      <a href="#" aria-label="LinkedIn de {name}" tabindex="-1">{I("in")}</a>
+      <a href="#" aria-label="Instagram de {name}" tabindex="-1">{I("ig")}</a>
+    </div>
+  </div>
+  <figcaption><strong>{name}</strong><span>{role}</span></figcaption>
+</figure>'''
+    return f'''<div class="team-carousel" data-team-carousel aria-roledescription="carrousel" aria-label="Membres de l'équipe">
+  <div class="tc-track">{cards}</div>
+  <button type="button" class="tc-arrow tc-arrow--prev" aria-label="Membre précédent">{I("left")}</button>
+  <button type="button" class="tc-arrow tc-arrow--next" aria-label="Membre suivant">{I("right")}</button>
+</div>'''
+
+def ph(t):
+    """Emplacement visible d'une information à fournir par le client."""
+    return f'<span class="ph">[À compléter : {t}]</span>'
+
+def team_cards(members):
+    out = ""
+    for img, name, role, bio, spec in members:
+        out += f'''<article class="member-card reveal">
+  <div class="member-photo"><img src="{U(img, 600)}" alt="Photo de {name} (à remplacer)" loading="lazy"></div>
+  <div class="member-body">
+    <h3>{name}</h3>
+    <p class="member-role">{role}</p>
+    <p class="member-bio">{bio}</p>
+    <div class="member-foot">
+      <span class="member-spec">{spec}</span>
+      <span class="member-social">
+        <a href="#" aria-label="LinkedIn de {name}">{I("in")}</a>
+        <a href="#" aria-label="Facebook de {name}">{I("fb")}</a>
+      </span>
+    </div>
+  </div>
+</article>'''
+    return out
+
+READ_TIME = {"vaccination-chien": 4, "vermifuger-chat": 3, "chaleur": 3, "alimentation": 5, "biosecurite-volaille": 4, "education-chiot": 5}
+
 def article_cards(items):
     out = ""
     for slug, img, cat, catl, t, ex, date in items:
-        out += f'''<article class="card reveal" data-cat="{cat}">
-  <a href="article.html" class="card-media"><span class="tag">{catl}</span><img src="{U(img, 700)}" alt="" loading="lazy"></a>
-  <div class="card-body">
-    <div class="meta"><span>{date}</span><span>Par l'équipe JE SUIS VÉTO</span></div>
-    <h3><a href="article.html" style="color:inherit">{t}</a></h3>
-    <p>{ex}</p>
-    <a href="article.html" class="link-more">Lire l'article {I("arrow")}</a>
+        t = t.replace(" ?", "&nbsp;?").replace(" :", "&nbsp;:")
+        out += f'''<article class="art-card reveal" data-cat="{cat}">
+  <div class="art-media">
+    <img src="{U(img, 700)}" alt="" loading="lazy">
+    <span class="art-cat">{catl}</span>
+    <span class="art-news">Actualités</span>
+  </div>
+  <div class="art-body">
+    <p class="art-meta"><time>{date}</time><span aria-hidden="true">·</span><span>{READ_TIME.get(slug, 4)} min de lecture</span></p>
+    <h3><a href="article.html" class="art-link">{t}</a></h3>
+    <p class="art-excerpt">{ex}</p>
+    <div class="art-foot">
+      <span class="art-author"><span class="art-avatar">{I("paw")}</span>Équipe JE SUIS VÉTO</span>
+      <span class="art-read" aria-hidden="true">Lire <span class="art-read-icon">{I("arrow")}</span></span>
+    </div>
   </div>
 </article>'''
     return out
 
 # ------------------------------------------------------------------ ACCUEIL
 slides = [
-  (P["hero1"], "Les soins vétérinaires viennent jusqu'à vous.", "JE SUIS VÉTO, le cabinet vétérinaire ambulant de Kinshasa. Consultations, vaccins et suivi de vos animaux, à domicile."),
-  (P["hero2"], "Moins de stress, plus de soins.", "Votre animal est examiné chez lui, dans son environnement. Vous gagnez du temps, il reste serein."),
-  (P["hero3"], "Aux côtés des éleveurs.", "Suivi sanitaire, vaccination et conseils directement sur votre site d'élevage."),
+  (P["hero1"], "Vétérinaire à domicile à Kinshasa", "JE SUIS VÉTO, le cabinet vétérinaire ambulant de Kinshasa. Consultations, vaccins et suivi de vos animaux, à domicile."),
+  (P["hero2"], "Consultations et vaccins à domicile", "Votre animal est examiné chez lui, dans son environnement. Vous gagnez du temps, il reste serein."),
+  (P["hero3"], "Suivi sanitaire des élevages", "Suivi sanitaire, vaccination et conseils directement sur votre site d'élevage."),
 ]
 hero = '<section class="hero" aria-roledescription="carrousel" aria-label="Présentation">'
 for i, (img, t, p) in enumerate(slides):
@@ -346,6 +465,11 @@ feat_html = "".join(f'''<div class="feature reveal">
   <a href="services.html" class="link-more">En savoir plus {I("arrow")}</a>
 </div>''' for ic, t, d in features)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pages_produits
+PROD_CTX = dict(I=I, P=P, write=write, page_hero=page_hero)
+prod_home = pages_produits.home_section(PROD_CTX)
+
 home = hero + f'''
 <section class="section">
   <div class="container"><div class="features">{feat_html}</div></div>
@@ -357,15 +481,15 @@ home = hero + f'''
     <a href="activites.html" class="play-btn" aria-label="Voir nos activités">{I("play")}</a>
   </div>
   <div class="split-panel">
-    <div class="split-tabs" role="tablist">
-      <button class="is-active" role="tab" aria-selected="true">01</button>
-      <button role="tab" aria-selected="false">02</button>
-      <button role="tab" aria-selected="false">03</button>
+    <div class="split-tabs" role="tablist" aria-label="En savoir plus sur JE SUIS VÉTO">
+      <button type="button" class="is-active" role="tab" aria-selected="true"><span class="n">01</span> Pourquoi nous</button>
+      <button type="button" role="tab" aria-selected="false"><span class="n">02</span> Notre mission</button>
+      <button type="button" role="tab" aria-selected="false"><span class="n">03</span> Notre vision</button>
     </div>
     <span class="split-deco split-deco--1">{I("sparkle")}</span>
     <span class="split-deco split-deco--2">{I("bone")}</span>
     <div class="split-tab is-active" role="tabpanel">
-      <h2>Pourquoi un véto <span class="hl">mobile&nbsp;?</span></h2>
+      <h2>Pourquoi choisir <span class="hl">JE&nbsp;SUIS&nbsp;VÉTO&nbsp;?</span></h2>
       <p>À Kinshasa, se déplacer avec un animal malade est souvent difficile. JE SUIS VÉTO renverse la logique : c'est le vétérinaire qui vient à vous, avec le matériel nécessaire.</p>
       <a href="a-propos.html" class="btn btn--white">Notre histoire</a>
     </div>
@@ -385,19 +509,19 @@ home = hero + f'''
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Nos services</span>
-      <h2>Des soins complets, là où vit votre animal</h2>
+      <h2>Nos services</h2>
       <p>Animaux de compagnie ou d'élevage : nous adaptons chaque intervention à vos besoins.</p>
     </div>
-    <div class="grid grid-3">{service_cards()}</div>
+    <div class="svc-grid">{service_photo_cards()}</div>
+    <div class="text-center mt-2"><a href="services.html" class="btn btn--ghost">Tous nos services</a></div>
   </div>
 </section>
 
+{prod_home}
 <section class="section section--soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Comment ça marche</span>
-      <h2>Une prise en charge en 4 étapes</h2>
+      <h2>Comment se passe une intervention</h2>
     </div>
     <div class="steps">
       <div class="step reveal"><div class="step-num">1</div><h3>Vous faites la demande</h3><p>Par formulaire, téléphone ou WhatsApp.</p></div>
@@ -411,39 +535,40 @@ home = hero + f'''
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Notre équipe</span>
-      <h2>Une équipe de professionnels passionnés</h2>
+      <h2>Notre équipe</h2>
       <p>Des vétérinaires et éducateurs engagés pour la santé et le bien-être de vos animaux.</p>
     </div>
-    <div class="grid grid-3">{team_cards(3)}</div>
+    {team_carousel()}
     <div class="text-center mt-2"><a href="equipe.html" class="btn btn--ghost">Voir toute l'équipe</a></div>
   </div>
 </section>
 
 <section class="section section--soft">
-  <div class="container two-col">
-    <div class="reveal">
-      <span class="eyebrow">Zones d'intervention</span>
-      <h2>Nous intervenons partout à Kinshasa</h2>
-      <p>Nos équipes se déplacent dans les communes desservies. Votre quartier n'est pas dans la liste ? Contactez-nous : nous étudions chaque demande.</p>
-      <ul class="zone-list" style="margin:1.4rem 0 1.8rem">{"".join(f'<li>{I("pin")} {c}</li>' for c in COMMUNES_OK[:8])}</ul>
-      <a href="zones.html" class="btn btn--primary">Voir toutes les zones {I("arrow")}</a>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Conseils et actualités</h2>
+      <p>Les conseils pratiques de notre équipe vétérinaire et les dernières nouvelles de JE SUIS VÉTO.</p>
     </div>
-    <img class="rounded-img reveal" src="{U(P['women_dog'], 900)}" alt="Propriétaires avec leur chien" loading="lazy">
+    <div class="grid grid-3">{article_cards(ARTICLES[:3])}</div>
+    <div class="text-center mt-2"><a href="conseils.html" class="btn btn--ghost">Tous les articles</a></div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Conseils &amp; santé animale</span>
-      <h2>Nos derniers conseils</h2>
-      <p>Des articles pratiques, rédigés et validés par notre équipe vétérinaire.</p>
+      <h2>Nos zones d'intervention à Kinshasa</h2>
+      <p>Nos équipes se déplacent à domicile et sur les sites d'élevage. Vérifiez en quelques secondes si nous venons chez vous.</p>
+      <div class="zf-stats">
+        <span><i class="ok"></i><strong>{len(COMMUNES_OK)}</strong> communes desservies</span>
+        <span><i class="req"></i><strong>{len(COMMUNES_REQ)}</strong> non desservies</span>
+      </div>
     </div>
-    <div class="grid grid-3">{article_cards(ARTICLES[:3])}</div>
-    <div class="text-center mt-2"><a href="conseils.html" class="btn btn--ghost">Tous les conseils</a></div>
+    <div class="reveal">{zone_finder("zf-home")}</div>
+    <div class="text-center mt-2"><a href="zones.html" class="btn btn--ghost">Voir la carte des zones</a></div>
   </div>
 </section>
+
 '''
 write("index.html", "JE SUIS VÉTO — Cabinet vétérinaire ambulant à Kinshasa",
       "Soins vétérinaires à domicile et sur site d'élevage à Kinshasa : consultations, vaccination, suivi sanitaire, dressage. Demandez une intervention en ligne.", home)
@@ -453,11 +578,9 @@ about = page_hero("À propos de JE SUIS VÉTO", "Un cabinet vétérinaire ambula
 <section class="section">
   <div class="container two-col">
     <div class="reveal">
-      <span class="eyebrow">Notre histoire</span>
-      <h2>Des soins qui viennent <span class="hl">jusqu'à vous</span></h2>
+      <h2>Notre histoire</h2>
       <p>JE SUIS VÉTO est né d'un constat simple : à Kinshasa, de nombreux propriétaires d'animaux et éleveurs renoncent aux soins vétérinaires à cause de la distance, des embouteillages ou de la difficulté à transporter un animal.</p>
       <p>Plutôt que d'attendre que les animaux viennent au cabinet, nous avons choisi d'aller vers eux. Nos vétérinaires se déplacent à domicile et sur les sites d'élevage, avec le matériel nécessaire pour examiner, soigner, vacciner et conseiller.</p>
-      <p class="muted"><em>Texte à compléter et valider par le client.</em></p>
     </div>
     <img class="rounded-img reveal" src="{U(P['hero2'], 900)}" alt="Vétérinaire examinant un chat" loading="lazy">
   </div>
@@ -466,15 +589,14 @@ about = page_hero("À propos de JE SUIS VÉTO", "Un cabinet vétérinaire ambula
 <section class="section section--soft">
   <div class="container two-col two-col--rev">
     <div class="reveal">
-      <span class="eyebrow">Le promoteur</span>
-      <h2>Dr Dewey MUKAMBA</h2>
+      <h2>Le fondateur : Dr Dewey MUKAMBA</h2>
       <p>Médecin vétérinaire et fondateur de JE SUIS VÉTO, le Docteur Dewey MUKAMBA a créé ce cabinet ambulant pour rapprocher les soins vétérinaires des familles et des éleveurs de Kinshasa.</p>
       <ul class="check-list">
         <li>{I("check")} Formation et diplômes : <em>à compléter</em></li>
         <li>{I("check")} Expérience professionnelle : <em>à compléter</em></li>
         <li>{I("check")} Domaines d'expertise : <em>à compléter</em></li>
       </ul>
-      <a href="equipe.html" class="btn btn--primary">Rencontrer l'équipe</a>
+      <a href="fondateur.html" class="btn btn--primary">Lire sa biographie</a>
     </div>
     <img class="rounded-img reveal" src="{U(P['dr'], 900)}" alt="Photo du Dr Dewey MUKAMBA (à remplacer)" loading="lazy">
   </div>
@@ -482,17 +604,44 @@ about = page_hero("À propos de JE SUIS VÉTO", "Un cabinet vétérinaire ambula
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">Ce qui nous guide</span><h2>Mission, vision et valeurs</h2></div>
-    <div class="grid grid-3">
-      <div class="value reveal"><h3>{I("target")} Mission</h3><p>Rendre les soins vétérinaires accessibles en nous déplaçant vers les animaux, avec professionnalisme et bienveillance.</p></div>
-      <div class="value reveal"><h3>{I("eye")} Vision</h3><p>Devenir la référence des soins vétérinaires de proximité en RDC et étendre notre modèle à d'autres villes du pays.</p></div>
-      <div class="value reveal"><h3>{I("heart")} Engagement</h3><p>Contribuer à la santé animale, à la sécurité des élevages et à la prévention des maladies transmissibles.</p></div>
+    <div class="section-head reveal"><h2>Mission, vision et valeurs</h2><p>Ce qui guide chacune de nos interventions, à Kinshasa et demain ailleurs en RDC.</p></div>
+    <div class="mv-top">
+      <article class="mv-mission reveal">
+        <img src="{U(P['hero1'], 900)}" alt="" loading="lazy">
+        <div class="mv-mission-body">
+          <span class="mv-label">{I("target")} Notre mission</span>
+          <p class="mv-statement">Rendre les soins vétérinaires accessibles à tous, en nous déplaçant vers les animaux, avec professionnalisme et bienveillance.</p>
+        </div>
+      </article>
+      <div class="mv-side">
+        <article class="mv-card reveal">
+          <span class="mv-label">{I("eye")} Notre vision</span>
+          <p>Devenir la référence des soins vétérinaires de proximité en RDC et étendre notre modèle à d'autres villes du pays.</p>
+        </article>
+        <article class="mv-card reveal">
+          <span class="mv-label">{I("heart")} Notre engagement</span>
+          <p>Contribuer à la santé animale, à la sécurité des élevages et à la prévention des maladies transmissibles.</p>
+        </article>
+      </div>
     </div>
-    <div class="grid grid-4 mt-2">
-      <div class="value reveal"><h3>{I("shield")} Professionnalisme</h3><p>Des actes rigoureux et des conseils fiables.</p></div>
-      <div class="value reveal"><h3>{I("pin")} Proximité</h3><p>Nous venons là où vivent vos animaux.</p></div>
-      <div class="value reveal"><h3>{I("hand")} Bienveillance</h3><p>Le respect de l'animal et de son propriétaire.</p></div>
-      <div class="value reveal"><h3>{I("leaf")} Prévention</h3><p>Mieux vaut prévenir que guérir.</p></div>
+    <h3 class="mv-values-title reveal">Nos valeurs</h3>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon">{I("shield")}</div>
+        <h3>Professionnalisme</h3><p>Des actes rigoureux et des conseils fiables, à chaque visite.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">{I("pin")}</div>
+        <h3>Proximité</h3><p>Nous venons là où vivent vos animaux, à domicile ou à la ferme.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">{I("hand")}</div>
+        <h3>Bienveillance</h3><p>Le respect de l'animal et de son propriétaire avant tout.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">{I("leaf")}</div>
+        <h3>Prévention</h3><p>Mieux vaut prévenir que guérir : vaccins, suivi et conseils.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -500,8 +649,7 @@ about = page_hero("À propos de JE SUIS VÉTO", "Un cabinet vétérinaire ambula
 <section class="section" style="background:var(--green-800)">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:40px">
-      <span class="eyebrow" style="color:var(--green-400)">Le modèle ambulant</span>
-      <h2 style="color:#fff">Une organisation pensée pour se déplacer</h2>
+      <h2 style="color:#fff">Comment fonctionne notre service mobile</h2>
       <p style="color:rgba(255,255,255,.85)">Une équipe mobile équipée, des tournées organisées par commune et une perspective d'expansion à l'échelle de la RDC.</p>
     </div>
     <div class="stats">
@@ -519,9 +667,8 @@ write("a-propos.html", "À propos — JE SUIS VÉTO", "Histoire, mission, vision
 svc_detail = ""
 imgs = [P["hero1"], P["beagle"], P["hero2"], P["corgi"], P["food"], P["hero3"]]
 for i, ((ic, t, d, pub), img) in enumerate(zip(SERVICES, imgs)):
-    svc_detail += f'''<div class="two-col{' two-col--rev' if i % 2 else ''}" style="margin-bottom:70px">
+    svc_detail += f'''<div id="service-{i+1}" class="two-col{' two-col--rev' if i % 2 else ''}" style="margin-bottom:70px;scroll-margin-top:100px">
   <div class="reveal">
-    <div class="service-icon">{I(ic)}</div>
     <h2>{t}</h2>
     <p>{d}</p>
     <ul class="check-list">
@@ -536,7 +683,7 @@ for i, ((ic, t, d, pub), img) in enumerate(zip(SERVICES, imgs)):
 services = page_hero("Nos services", "Consultations, vaccination, soins, dressage et accompagnement des éleveurs : tout se passe chez vous.", P["hero1"], "Nos services") + f'''
 <section class="section">
   <div class="container">
-    <div class="grid grid-3">{service_cards(False)}</div>
+    <div class="svc-grid svc-grid--stack">{service_photo_cards()}</div>
   </div>
 </section>
 <section class="section section--soft">
@@ -602,7 +749,7 @@ rdv = page_hero("Prendre rendez-vous", "Remplissez ce formulaire : notre équipe
           </div>
         </fieldset>
         <fieldset>
-          <label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire pour traiter la demande."> J'accepte que mes informations soient utilisées par JE SUIS VÉTO uniquement pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label>
+          <label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire pour traiter la demande."> <span>J'accepte que mes informations soient utilisées par JE SUIS VÉTO uniquement pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
           <p class="field-error" data-error-for="consentement"></p>
         </fieldset>
         <div class="form-actions">
@@ -625,16 +772,39 @@ write("rendez-vous.html", "Prendre rendez-vous — JE SUIS VÉTO", "Demandez une
 # ------------------------------------------------------------------ ÉQUIPE
 team = page_hero("Notre équipe", "Des professionnels qualifiés et passionnés, au service de vos animaux.", P["women_dog"], "Notre équipe") + f'''
 <section class="section">
-  <div class="container">
-    <div class="grid grid-4">{team_cards(4)}</div>
-    <div class="notice mt-2">{I("info")}<div><strong>Profils à compléter :</strong> les noms, photos, titres et qualifications de chaque intervenant seront fournis et validés par JE SUIS VÉTO.</div></div>
+  <div class="container founder">
+    <div class="founder-photo reveal">
+      <img src="{U(P['dr'], 900)}" alt="Portrait du Dr Dewey MUKAMBA (à remplacer)">
+      <div class="founder-badge"><div><strong>Médecin vétérinaire</strong><small>Fondateur de JE SUIS VÉTO</small></div></div>
+    </div>
+    <div class="founder-text reveal">
+      <p class="founder-label">Le fondateur</p>
+      <h2>Dr Dewey MUKAMBA</h2>
+      <p class="founder-role">Fondateur et médecin vétérinaire</p>
+      <p>À l'origine de JE SUIS VÉTO, le Docteur Dewey MUKAMBA a fait un choix simple : aller vers les animaux plutôt que d'attendre qu'ils viennent au cabinet. Il porte la vision d'un service vétérinaire mobile, accessible et professionnel, d'abord à Kinshasa puis dans d'autres villes de la RDC.</p>
+      <ul class="founder-facts">
+        <li>{I("steth")}<span><strong>Médecine vétérinaire</strong>Animaux de compagnie et d'élevage</span></li>
+        <li>{I("van")}<span><strong>Soins mobiles</strong>À domicile et sur les sites d'élevage</span></li>
+        <li>{I("pin")}<span><strong>Kinshasa</strong>Et bientôt d'autres villes de la RDC</span></li>
+      </ul>
+      <blockquote class="founder-quote">« Les soins vétérinaires viennent jusqu'à vous. »<cite>La promesse de JE SUIS VÉTO</cite></blockquote>
+      <div class="founder-actions">
+        <a href="fondateur.html" class="btn btn--primary">Lire sa biographie</a>
+        <a href="rendez-vous.html" class="btn btn--ghost">Prendre rendez-vous</a>
+      </div>
+    </div>
   </div>
 </section>
 <section class="section section--soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>L'équipe</h2><p>Vétérinaires, éducateurs et assistants : ils interviennent chaque jour à vos côtés.</p></div>
+    <div class="members-grid">{team_cards(TEAM[1:])}</div>
+  </div>
+</section>
+<section class="section">
   <div class="container two-col">
     <div class="reveal">
-      <span class="eyebrow">Rejoindre l'équipe</span>
-      <h2>Vous êtes vétérinaire ou éducateur ?</h2>
+      <h2>Rejoindre l'équipe</h2>
       <p>JE SUIS VÉTO grandit et recherche des profils motivés pour accompagner son développement à Kinshasa puis en RDC.</p>
       <a href="contact.html" class="btn btn--primary">Nous écrire</a>
     </div>
@@ -644,10 +814,47 @@ team = page_hero("Notre équipe", "Des professionnels qualifiés et passionnés,
 '''
 write("equipe.html", "Notre équipe — JE SUIS VÉTO", "Découvrez les vétérinaires et éducateurs de JE SUIS VÉTO, cabinet vétérinaire ambulant à Kinshasa.", team)
 
+bio = page_hero("Dr Dewey MUKAMBA", "Fondateur de JE SUIS VÉTO et médecin vétérinaire à Kinshasa.", P["clinic"], '<a href="equipe.html">Notre équipe</a> / Biographie') + f'''
+<section class="section">
+  <div class="container bio-layout">
+    <aside class="bio-card reveal">
+      <img src="{U(P['dr'], 700)}" alt="Portrait du Dr Dewey MUKAMBA (à remplacer)">
+      <div class="bio-card-body">
+        <h2>Dr Dewey MUKAMBA</h2>
+        <p>Fondateur et médecin vétérinaire</p>
+        <div class="team-social" style="justify-content:flex-start">
+          <a href="#" aria-label="Facebook">{I("fb")}</a><a href="#" aria-label="LinkedIn">{I("in")}</a><a href="#" aria-label="Instagram">{I("ig")}</a>
+        </div>
+        <a href="rendez-vous.html" class="btn btn--primary">Prendre rendez-vous</a>
+      </div>
+    </aside>
+    <article class="article bio-article reveal">
+      <h2>Qui est le Dr Dewey MUKAMBA ?</h2>
+      <p>Médecin vétérinaire, le Docteur Dewey MUKAMBA est le fondateur et promoteur de JE SUIS VÉTO, le cabinet vétérinaire ambulant de Kinshasa. {ph("origine, parcours personnel, ce qui l'a mené vers la médecine vétérinaire")}</p>
+      <h2>Formation</h2>
+      <p>{ph("diplômes, établissements et années d'obtention")}</p>
+      <h2>Parcours professionnel</h2>
+      <p>{ph("expériences : cliniques, élevages, institutions, projets menés")}</p>
+      <h2>Pourquoi JE SUIS VÉTO ?</h2>
+      <p>À Kinshasa, de nombreux propriétaires d'animaux et éleveurs renoncent aux soins vétérinaires à cause de la distance, des embouteillages ou de la difficulté à transporter un animal. Face à ce constat, le Dr Dewey MUKAMBA a choisi d'inverser la logique : c'est le vétérinaire qui se déplace, avec le matériel nécessaire pour examiner, soigner, vacciner et conseiller.</p>
+      <h2>Domaines d'expertise</h2>
+      <p>{ph("spécialités et domaines de compétence")}</p>
+      <h2>Sa vision</h2>
+      <p>Faire de JE SUIS VÉTO la référence des soins vétérinaires de proximité en République démocratique du Congo, en commençant par Kinshasa puis en étendant le modèle à d'autres villes du pays.</p>
+      <div class="bio-cta">
+        <a href="equipe.html" class="btn btn--ghost">Retour à l'équipe</a>
+        <a href="contact.html" class="btn btn--primary">Le contacter</a>
+      </div>
+    </article>
+  </div>
+</section>
+'''
+write("fondateur.html", "Dr Dewey MUKAMBA, fondateur — JE SUIS VÉTO", "Biographie du Dr Dewey MUKAMBA, médecin vétérinaire et fondateur de JE SUIS VÉTO, cabinet vétérinaire ambulant à Kinshasa.", bio)
+
 # ------------------------------------------------------------------ CONSEILS
 cats = [("all", "Tous"), ("chiens", "Chiens"), ("chats", "Chats"), ("elevage", "Élevage"), ("alimentation", "Alimentation"), ("education", "Éducation")]
 filters = "".join(f'<button class="filter-btn{" is-active" if k == "all" else ""}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{l}</button>' for k, l in cats)
-blog = page_hero("Conseils &amp; santé animale", "Des articles pratiques pour prendre soin de vos animaux au quotidien.", P["puppy_run"], "Conseils") + f'''
+blog = page_hero("Conseils et actualités", "Conseils pratiques pour vos animaux et dernières nouvelles de JE SUIS VÉTO.", P["puppy_run"], "Conseils") + f'''
 <section class="section">
   <div class="container">
     <div class="search-box"><label for="q" class="sr-only">Rechercher un article</label>{I("search")}<input id="q" type="search" placeholder="Rechercher un conseil…"></div>
@@ -658,7 +865,7 @@ blog = page_hero("Conseils &amp; santé animale", "Des articles pratiques pour p
   </div>
 </section>
 '''
-write("conseils.html", "Conseils & santé animale — JE SUIS VÉTO", "Conseils vétérinaires pratiques : vaccination, vermifugation, alimentation, chaleur, éducation du chiot, biosécurité en élevage.", blog)
+write("conseils.html", "Conseils et actualités — JE SUIS VÉTO", "Conseils vétérinaires pratiques : vaccination, vermifugation, alimentation, chaleur, éducation du chiot, biosécurité en élevage.", blog)
 
 # ------------------------------------------------------------------ ARTICLE (modèle)
 art = f'''<section class="page-hero">
@@ -687,7 +894,6 @@ art = f'''<section class="page-hero">
       <p>La primovaccination débute généralement chez le chiot de quelques semaines, avec plusieurs injections espacées. Des rappels réguliers sont ensuite nécessaires pour maintenir la protection tout au long de la vie.</p>
       <h2>Le vétérinaire vient chez vous</h2>
       <p>Avec JE SUIS VÉTO, la vaccination se fait à domicile : moins de stress pour votre chien, et un carnet de santé tenu à jour par notre équipe.</p>
-      <div class="notice">{I("info")}<div>Contenu d'exemple, à faire valider par le vétérinaire référent avant publication. Cet article ne remplace pas une consultation.</div></div>
       <div class="author-box"><img src="{U(P['dr'], 200)}" alt=""><div><strong>Équipe JE SUIS VÉTO</strong><p>Article rédigé et validé par nos vétérinaires.</p></div></div>
       <div class="share"><strong>Partager :</strong>
         <a data-share="facebook" aria-label="Partager sur Facebook">{I("fb")}</a>
@@ -742,15 +948,10 @@ write("activites.html", "Nos activités — JE SUIS VÉTO", "Photos et vidéos d
 # ------------------------------------------------------------------ ZONES
 zones = page_hero("Zones d'intervention", "Les communes de Kinshasa où nos équipes se déplacent.", P["women_dog"], "Zones d'intervention") + f'''
 <section class="section">
-  <div class="container two-col" style="align-items:start">
-    <div class="reveal">
-      <span class="eyebrow">Kinshasa</span>
-      <h2>Communes desservies</h2>
-      <div class="legend"><span><i></i> Desservie régulièrement</span><span><i class="req"></i> Sur demande</span></div>
-      <ul class="zone-list">{"".join(f'<li>{I("pin")} {c}</li>' for c in COMMUNES_OK)}{"".join(f'<li class="is-request">{I("pin")} {c}</li>' for c in COMMUNES_REQ)}</ul>
-      <div class="notice mt-2">{I("info")}<div><strong>Liste à confirmer :</strong> les zones affichées doivent correspondre aux communes réellement desservies par l'équipe.</div></div>
-      <a href="rendez-vous.html" class="btn btn--primary">Demander une intervention</a>
-    </div>
+  <div class="container">
+    <div class="section-head reveal"><h2>Communes desservies</h2><p>Cherchez votre commune ou parcourez la liste par district.</p></div>
+    <div class="reveal">{zone_finder("zf-page")}</div>
+    <h2 class="text-center" style="margin:4rem 0 1.4rem;font-size:1.6rem">Carte de Kinshasa</h2>
     {embed("https://www.openstreetmap.org/export/embed.html?bbox=15.15%2C-4.50%2C15.45%2C-4.28&amp;layer=mapnik", "Carte de Kinshasa", 420, "reveal")}
   </div>
 </section>
@@ -768,11 +969,11 @@ write("zones.html", "Zones d'intervention — JE SUIS VÉTO", "Communes de Kinsh
 part = page_hero("Partenariats", "Travaillons ensemble pour la santé animale en RDC.", P["hero3"], "Partenariats") + f'''
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">Collaborer</span><h2>Avec qui travaillons-nous ?</h2></div>
-    <div class="grid grid-3">
-      <div class="card service-card reveal"><div class="service-icon">{I("barn")}</div><h3>Éleveurs et fermes</h3><p class="muted">Contrats de suivi sanitaire, visites régulières et plans de prévention pour vos élevages.</p></div>
-      <div class="card service-card reveal"><div class="service-icon">{I("users")}</div><h3>Associations et ONG</h3><p class="muted">Campagnes de vaccination, de sensibilisation et actions en faveur du bien-être animal.</p></div>
-      <div class="card service-card reveal"><div class="service-icon">{I("globe")}</div><h3>Institutions et entreprises</h3><p class="muted">Animaleries, fournisseurs, institutions publiques : construisons des projets communs.</p></div>
+    <div class="section-head reveal"><h2>Types de partenariats</h2></div>
+    <div class="features features--3">
+      <div class="feature reveal"><div class="feature-icon">{I("barn")}</div><h3>Éleveurs et fermes</h3><p>Contrats de suivi sanitaire, visites régulières et plans de prévention pour vos élevages.</p></div>
+      <div class="feature reveal"><div class="feature-icon">{I("users")}</div><h3>Associations et ONG</h3><p>Campagnes de vaccination, de sensibilisation et actions en faveur du bien-être animal.</p></div>
+      <div class="feature reveal"><div class="feature-icon">{I("globe")}</div><h3>Institutions et entreprises</h3><p>Animaleries, fournisseurs, institutions publiques : construisons des projets communs.</p></div>
     </div>
     <h3 class="text-center mt-2" style="margin-bottom:1.2rem">Ils nous font confiance</h3>
     <div class="partner-logos">{"".join(f'<div class="partner-logo">Logo partenaire {i}</div>' for i in range(1, 6))}</div>
@@ -780,7 +981,7 @@ part = page_hero("Partenariats", "Travaillons ensemble pour la santé animale en
 </section>
 <section class="section section--soft">
   <div class="container" style="max-width:880px">
-    <div class="section-head"><span class="eyebrow">Proposer un partenariat</span><h2>Parlons de votre projet</h2></div>
+    <div class="section-head"><h2>Proposer un partenariat</h2></div>
     <div class="form-card">
       <form data-form="partenariat" data-success="#part-ok" novalidate>
         <div class="form-grid">
@@ -790,7 +991,7 @@ part = page_hero("Partenariats", "Travaillons ensemble pour la santé animale en
           <div><label for="p-tel">Téléphone <span class="req">*</span></label><input id="p-tel" name="telephone" data-label="Téléphone" type="tel" required data-msg="Indiquez un numéro valide."><p class="field-error" data-error-for="telephone"></p></div>
           <div class="full"><label for="p-mail">E-mail <span class="opt">(facultatif)</span></label><input id="p-mail" name="email" data-label="E-mail" type="email"></div>
           <div class="full"><label for="p-msg">Votre proposition <span class="req">*</span></label><textarea id="p-msg" name="message" data-label="Proposition" required></textarea><p class="field-error" data-error-for="message"></p></div>
-          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour traiter ma proposition, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label><p class="field-error" data-error-for="consentement"></p></div>
+          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> <span>J'accepte que ces informations soient utilisées pour traiter ma proposition, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label><p class="field-error" data-error-for="consentement"></p></div>
         </div>
         <div class="form-actions mt-2"><button type="submit" class="btn btn--primary">{I("send")} Envoyer ma proposition</button></div>
       </form>
@@ -810,11 +1011,11 @@ write("partenariats.html", "Partenariats — JE SUIS VÉTO", "Éleveurs, associa
 contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignables par téléphone, WhatsApp ou e-mail.", P["hero2"], "Contact") + f'''
 <section class="section">
   <div class="container">
-    <div class="grid grid-4">
-      <div class="card contact-card reveal"><div class="service-icon">{I("phone")}</div><div><h3>Téléphone</h3><p><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div></div>
-      <div class="card contact-card reveal"><div class="service-icon">{I("wa")}</div><div><h3>WhatsApp</h3><p><a data-wa>Écrire un message</a></p></div></div>
-      <div class="card contact-card reveal"><div class="service-icon">{I("mail")}</div><div><h3>E-mail</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
-      <div class="card contact-card reveal"><div class="service-icon">{I("pin")}</div><div><h3>Zone</h3><p>Kinshasa, RDC<br><a href="zones.html">Voir les communes</a></p></div></div>
+    <div class="features features--contact">
+      <div class="feature reveal"><div class="feature-icon">{I("phone")}</div><h3>Téléphone</h3><p><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+      <div class="feature reveal"><div class="feature-icon">{I("wa")}</div><h3>WhatsApp</h3><p><a data-wa>Écrire un message</a></p></div>
+      <div class="feature reveal"><div class="feature-icon">{I("mail")}</div><h3>E-mail</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+      <div class="feature reveal"><div class="feature-icon">{I("pin")}</div><h3>Zone</h3><p>Kinshasa, RDC<br><a href="zones.html">Voir les communes</a></p></div>
     </div>
   </div>
 </section>
@@ -828,7 +1029,7 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
           <div><label for="c-nom">Nom <span class="req">*</span></label><input id="c-nom" name="nom" data-label="Nom" autocomplete="name" required><p class="field-error" data-error-for="nom"></p></div>
           <div><label for="c-tel">Téléphone <span class="req">*</span></label><input id="c-tel" name="telephone" data-label="Téléphone" type="tel" required data-msg="Indiquez un numéro valide."><p class="field-error" data-error-for="telephone"></p></div>
           <div class="full"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" data-label="Message" required></textarea><p class="field-error" data-error-for="message"></p></div>
-          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour me répondre, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label><p class="field-error" data-error-for="consentement"></p></div>
+          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> <span>J'accepte que ces informations soient utilisées pour me répondre, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label><p class="field-error" data-error-for="consentement"></p></div>
         </div>
         <div class="form-actions mt-2"><button type="submit" class="btn btn--primary">{I("send")} Envoyer</button></div>
       </form>
@@ -847,7 +1048,6 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
           <li><span>Samedi</span><strong>8h – 14h</strong></li>
           <li><span>Dimanche</span><strong>Urgences sur appel</strong></li>
         </ul>
-        <p class="muted" style="margin:1rem 0 0;font-size:.88rem"><em>Horaires à confirmer.</em></p>
       </div>
       {embed("https://www.openstreetmap.org/export/embed.html?bbox=15.25%2C-4.35%2C15.35%2C-4.29&amp;layer=mapnik", "Carte de Kinshasa", 300)}
       <div class="socials" style="margin-top:1.4rem">
@@ -865,6 +1065,7 @@ write("contact.html", "Contact — JE SUIS VÉTO", "Contactez JE SUIS VÉTO par 
 # pages légales, FAQ, plan du site, 404, sitemap, robots
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pages_legales
+pages_produits.build(PROD_CTX)
 pages_legales.build(dict(I=I, P=P, write=write, page_hero=page_hero, OUT=OUT, PHONE=PHONE, PHONE_TEL=PHONE_TEL, EMAIL=EMAIL))
 
 # favicon

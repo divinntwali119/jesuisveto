@@ -114,6 +114,158 @@ document.addEventListener("DOMContentLoaded", () => {
     if (urlCat) group.querySelector(`[data-filter="${urlCat}"]`)?.click();
   });
 
+  /* ---------- Carrousel de l'équipe ---------- */
+  document.querySelectorAll("[data-team-carousel]").forEach(car => {
+    const cards = [...car.querySelectorAll(".tc-card")];
+    const n = cards.length;
+    if (!n) return;
+    let active = 0;
+    const GAP = 18, SIDE = .86, CENTER = 1.12;
+    const layout = () => {
+      const w = cards[0].offsetWidth;
+      cards.forEach((card, i) => {
+        // décalage le plus court autour du cercle : …, -2, -1, 0, 1, 2, …
+        let off = (i - active) % n;
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+        const abs = Math.abs(off);
+        const dist = abs === 0 ? 0 : (w * (CENTER + SIDE) / 2 + GAP) + (abs - 1) * (w * SIDE + GAP);
+        const x = Math.sign(off) * dist;
+        card.style.transform = `translateX(calc(-50% + ${x}px)) scale(${abs === 0 ? CENTER : SIDE})`;
+        card.style.zIndex = 10 - abs;
+        card.style.opacity = abs > 2 ? 0 : 1;
+        card.style.pointerEvents = abs > 2 ? "none" : "";
+        card.classList.toggle("is-active", abs === 0);
+        card.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+        card.querySelectorAll(".tc-social a").forEach(a => a.tabIndex = abs === 0 ? 0 : -1);
+      });
+    };
+    const go = i => { active = (i + n) % n; layout(); };
+    cards.forEach((card, i) => card.addEventListener("click", () => { if (i !== active) go(i); }));
+    car.querySelector(".tc-arrow--prev")?.addEventListener("click", () => go(active - 1));
+    car.querySelector(".tc-arrow--next")?.addEventListener("click", () => go(active + 1));
+    car.tabIndex = 0;
+    car.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") go(active - 1);
+      if (e.key === "ArrowRight") go(active + 1);
+    });
+    let startX = null;
+    car.addEventListener("pointerdown", e => { startX = e.clientX; });
+    car.addEventListener("pointerup", e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    window.addEventListener("resize", layout);
+    layout();
+  });
+
+  /* ---------- Zones : « Trouver ma commune » ---------- */
+  const norm = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[\s-]+/g, "");
+  document.querySelectorAll("[data-zone-finder]").forEach(zf => {
+    const input = zf.querySelector("input");
+    const list = zf.querySelector(".zf-suggest");
+    const clear = zf.querySelector(".zf-clear");
+    const result = zf.querySelector(".zf-result");
+    const emptyHTML = result.innerHTML;
+    const chips = [...zf.querySelectorAll(".zf-chip")];
+    const tabs = [...zf.querySelectorAll(".zf-tab")];
+    const communes = chips.map(c => ({ name: c.dataset.commune, status: c.dataset.status, district: c.dataset.district, chip: c }));
+    const ICONS = {
+      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+      req: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+      none: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
+    };
+    let options = [], cursor = -1;
+
+    const setTab = d => {
+      tabs.forEach(t => { const on = t.dataset.district === d; t.classList.toggle("is-active", on); t.setAttribute("aria-pressed", on); });
+      chips.forEach(c => { c.hidden = d !== "all" && c.dataset.district !== d; });
+    };
+    tabs.forEach(t => t.addEventListener("click", () => setTab(t.dataset.district)));
+
+    const closeList = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); cursor = -1; };
+    const highlight = i => {
+      cursor = i;
+      [...list.children].forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
+      const li = list.children[i];
+      if (li && li.id) input.setAttribute("aria-activedescendant", li.id); else input.removeAttribute("aria-activedescendant");
+    };
+
+    const show = item => {
+      chips.forEach(c => c.classList.remove("is-match"));
+      closeList();
+      if (!item) return;
+      input.value = item.name;
+      clear.hidden = false;
+      item.chip.classList.add("is-match");
+      const activeTab = tabs.find(t => t.classList.contains("is-active"));
+      if (activeTab && activeTab.dataset.district !== "all" && activeTab.dataset.district !== item.district) setTab(item.district);
+      const rdv = `rendez-vous.html?commune=${encodeURIComponent(item.name)}`;
+      const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour JE SUIS VÉTO, intervenez-vous à ${item.name} ?`)}`;
+      result.innerHTML = item.status === "ok"
+        ? `<div class="zf-answer ok"><div class="zf-answer-head"><span class="zf-answer-icon">${ICONS.ok}</span><h3>${item.name} est desservie</h3></div>
+           <p>Nous intervenons régulièrement dans cette commune (district de ${item.district}).</p>
+           <div class="actions"><a class="btn btn--primary" href="${rdv}">Prendre rendez-vous</a></div></div>`
+        : `<div class="zf-answer req"><div class="zf-answer-head"><span class="zf-answer-icon">${ICONS.req}</span><h3>${item.name} n'est pas encore desservie</h3></div>
+           <p>Nous pouvons parfois y intervenir sur demande, selon nos tournées. Écrivez-nous pour vérifier.</p>
+           <div class="actions"><a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">Nous demander</a>
+           <a class="btn btn--ghost" href="${rdv}">Faire une demande</a></div></div>`;
+    };
+    const showNotFound = q => {
+      chips.forEach(c => c.classList.remove("is-match"));
+      closeList();
+      const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour JE SUIS VÉTO, intervenez-vous à ${q} ?`)}`;
+      result.innerHTML = `<div class="zf-answer none"><div class="zf-answer-head"><span class="zf-answer-icon">${ICONS.none}</span><h3>Commune introuvable</h3></div>
+        <p>Nous ne trouvons pas « ${q.replace(/[<>&"]/g, "")} ». Vérifiez l'orthographe ou écrivez-nous.</p>
+        <div class="actions"><a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">Nous écrire</a></div></div>`;
+    };
+
+    input.addEventListener("input", () => {
+      const q = norm(input.value.trim());
+      clear.hidden = !input.value;
+      if (!q) { closeList(); result.innerHTML = emptyHTML; chips.forEach(c => c.classList.remove("is-match")); return; }
+      options = communes.filter(c => norm(c.name).includes(q))
+        .sort((x, y) => norm(y.name).startsWith(q) - norm(x.name).startsWith(q)).slice(0, 7);
+      list.innerHTML = options.length
+        ? options.map((c, i) => `<li role="option" id="${input.id}-opt-${i}" aria-selected="false">${c.name}<small class="${c.status}">${c.status === "ok" ? "Desservie" : "Non desservie"}</small></li>`).join("")
+        : `<li class="zf-none">Aucune commune trouvée</li>`;
+      list.querySelectorAll("li[role=option]").forEach((li, i) => li.addEventListener("mousedown", e => { e.preventDefault(); show(options[i]); }));
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      highlight(options.length ? 0 : -1);
+    });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" && options.length) { e.preventDefault(); list.hidden = false; highlight((cursor + 1) % options.length); }
+      else if (e.key === "ArrowUp" && options.length) { e.preventDefault(); highlight((cursor - 1 + options.length) % options.length); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        if (!input.value.trim()) return;
+        if (cursor >= 0 && options[cursor]) show(options[cursor]); else showNotFound(input.value.trim());
+      } else if (e.key === "Escape") closeList();
+    });
+    input.addEventListener("blur", () => setTimeout(closeList, 120));
+    clear.addEventListener("click", () => {
+      input.value = ""; clear.hidden = true; closeList(); result.innerHTML = emptyHTML;
+      chips.forEach(c => c.classList.remove("is-match")); input.focus();
+    });
+    chips.forEach(chip => chip.addEventListener("click", () => {
+      show(communes.find(c => c.chip === chip));
+      if (window.innerWidth < 900) result.scrollIntoView({ behavior: "smooth", block: "center" });
+    }));
+  });
+
+  /* ---------- Champs présélectionnés : rendez-vous.html?service=…&commune=… ---------- */
+  const params = new URLSearchParams(location.search);
+  [["service", "#service"], ["commune", "#commune"]].forEach(([key, sel]) => {
+    const wanted = params.get(key);
+    const field = document.querySelector(sel);
+    if (!wanted || !field) return;
+    const opt = [...field.options].find(o => o.text === wanted);
+    if (opt) field.value = opt.value;
+  });
+
   /* ---------- Visionneuse de la galerie ---------- */
   const lightbox = document.querySelector(".lightbox");
   if (lightbox) {
