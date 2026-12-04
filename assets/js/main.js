@@ -20,15 +20,21 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Menu mobile ---------- */
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open);
+  const hdr = document.querySelector(".header");
+  if (toggle && nav && hdr) {
+    const setOpen = open => {
+      if (open) nav.style.setProperty("--nav-top", Math.max(0, hdr.getBoundingClientRect().bottom) + "px");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
     });
-    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    }));
+    window.matchMedia("(min-width: 1341px)").addEventListener("change", e => e.matches && setOpen(false));
   }
 
   /* ---------- En-tête au défilement ---------- */
@@ -432,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-    }), { threshold: .12 });
+    }), { threshold: 0, rootMargin: "0px 0px -6% 0px" });
     reveals.forEach(r => io.observe(r));
   } else reveals.forEach(r => r.classList.add("is-visible"));
 
