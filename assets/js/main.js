@@ -30,6 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
     };
     toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    const closeBtn = nav.querySelector(".nav-close");
+    if (closeBtn) closeBtn.addEventListener("click", () => { setOpen(false); toggle.focus(); });
     nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
     // Toucher le fond assombri ferme le menu
     document.addEventListener("click", e => {

@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=46">
+<link rel="stylesheet" href="assets/css/style.css?v=49">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -134,7 +134,8 @@ def head(title, desc, active, page="index.html"):
 <header class="header">
   <div class="container">
     {logo()}
-    <nav class="nav" id="menu" aria-label="Menu principal"><p class="nav-label">Menu</p>{nav}<div class="nav-extra">
+    <div class="nav-backdrop" aria-hidden="true"></div>
+    <nav class="nav" id="menu" aria-label="Menu principal"><div class="nav-head">{logo()}<button class="nav-close" type="button" aria-label="Fermer le menu">{I("x")}</button></div>{nav}<div class="nav-extra">
       <a href="rendez-vous.html" class="btn btn--primary nav-cta">Prendre rendez-vous</a>
       <div class="nav-contact">
         <a href="tel:{PHONE_TEL}">{I("phone")}<span>Appeler</span></a>
@@ -239,7 +240,7 @@ def foot():
   </div>
 </div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=32" defer></script>
+<script src="assets/js/main.js?v=33" defer></script>
 </body>
 </html>
 '''
