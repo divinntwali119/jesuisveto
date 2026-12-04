@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -61,7 +61,15 @@
       <div class="notice mt-2"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Liste à confirmer :</strong> les zones affichées doivent correspondre aux communes réellement desservies par l'équipe.</div></div>
       <a href="rendez-vous.html" class="btn btn--primary">Demander une intervention</a>
     </div>
-    <iframe class="map-frame reveal" title="Carte de Kinshasa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=15.15%2C-4.50%2C15.45%2C-4.28&amp;layer=mapnik"></iframe>
+    <div class="embed reveal" data-embed="cartes" style="--h:420px">
+  <iframe class="map-frame" title="Carte de Kinshasa" loading="lazy" data-src="https://www.openstreetmap.org/export/embed.html?bbox=15.15%2C-4.50%2C15.45%2C-4.28&amp;layer=mapnik"></iframe>
+  <div class="embed-placeholder">
+    <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <p><strong>Carte interactive</strong><br>Cette carte est fournie par OpenStreetMap. Elle ne s'affiche qu'avec votre accord.</p>
+    <button type="button" class="btn btn--primary" data-consent-enable="cartes">Afficher la carte</button>
+    <a href="cookies.html">En savoir plus</a>
+  </div>
+</div>
   </div>
 </section>
 <section class="section section--soft">
@@ -113,6 +121,7 @@
           <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
           <li><a href="conseils.html">Conseils &amp; santé animale</a></li>
           <li><a href="zones.html">Zones d'intervention</a></li>
+          <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -128,11 +137,33 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> JE SUIS VÉTO. Tous droits réservés.</span>
-      <span>« Les soins vétérinaires viennent jusqu'à vous. »</span>
+      <nav class="footer-legal" aria-label="Informations légales">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="cgu.html">CGU</a>
+        <a href="conditions-intervention.html">Conditions d'intervention</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cookies.html">Cookies</a>
+        <button type="button" class="link-btn" data-cookie-open>Gérer les cookies</button>
+        <a href="plan-du-site.html">Plan du site</a>
+      </nav>
     </div>
   </div>
 </footer>
+<div class="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+  <p class="cookie-title" id="cookie-title"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Vos choix sur les cookies</p>
+  <p>Nous n'utilisons ni publicité ni mesure d'audience. Certains contenus tiers, comme la carte OpenStreetMap, ne s'affichent qu'avec votre accord. <a href="cookies.html">En savoir plus</a></p>
+  <div class="cookie-prefs" hidden>
+    <label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Nécessaires</strong><br>Mémorisent vos choix. Toujours actifs.</span></label>
+    <label class="cookie-opt"><input type="checkbox" data-cookie-cat="cartes"> <span><strong>Cartes interactives</strong><br>Affichage des cartes OpenStreetMap.</span></label>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--ghost" data-cookie="refuse">Tout refuser</button>
+    <button type="button" class="btn btn--ghost" data-cookie="custom">Personnaliser</button>
+    <button type="button" class="btn btn--ghost" data-cookie="save" hidden>Enregistrer</button>
+    <button type="button" class="btn btn--primary" data-cookie="accept">Tout accepter</button>
+  </div>
+</div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41"/></svg></a>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

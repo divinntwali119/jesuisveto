@@ -97,7 +97,7 @@ def head(title, desc, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -170,6 +170,7 @@ def foot():
           <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
           <li><a href="conseils.html">Conseils &amp; santé animale</a></li>
           <li><a href="zones.html">Zones d'intervention</a></li>
+          <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -185,12 +186,34 @@ def foot():
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> JE SUIS VÉTO. Tous droits réservés.</span>
-      <span>« Les soins vétérinaires viennent jusqu'à vous. »</span>
+      <nav class="footer-legal" aria-label="Informations légales">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="cgu.html">CGU</a>
+        <a href="conditions-intervention.html">Conditions d'intervention</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cookies.html">Cookies</a>
+        <button type="button" class="link-btn" data-cookie-open>Gérer les cookies</button>
+        <a href="plan-du-site.html">Plan du site</a>
+      </nav>
     </div>
   </div>
 </footer>
+<div class="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+  <p class="cookie-title" id="cookie-title">{I("shield")} Vos choix sur les cookies</p>
+  <p>Nous n'utilisons ni publicité ni mesure d'audience. Certains contenus tiers, comme la carte OpenStreetMap, ne s'affichent qu'avec votre accord. <a href="cookies.html">En savoir plus</a></p>
+  <div class="cookie-prefs" hidden>
+    <label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Nécessaires</strong><br>Mémorisent vos choix. Toujours actifs.</span></label>
+    <label class="cookie-opt"><input type="checkbox" data-cookie-cat="cartes"> <span><strong>Cartes interactives</strong><br>Affichage des cartes OpenStreetMap.</span></label>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--ghost" data-cookie="refuse">Tout refuser</button>
+    <button type="button" class="btn btn--ghost" data-cookie="custom">Personnaliser</button>
+    <button type="button" class="btn btn--ghost" data-cookie="save" hidden>Enregistrer</button>
+    <button type="button" class="btn btn--primary" data-cookie="accept">Tout accepter</button>
+  </div>
+</div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
 '''
@@ -205,6 +228,17 @@ def page_hero(title, text, img, crumb):
   </div>
 </section>
 '''
+
+def embed(src, title, height=420, cls=""):
+    return f'''<div class="embed {cls}" data-embed="cartes" style="--h:{height}px">
+  <iframe class="map-frame" title="{title}" loading="lazy" data-src="{src}"></iframe>
+  <div class="embed-placeholder">
+    {I("pin")}
+    <p><strong>Carte interactive</strong><br>Cette carte est fournie par OpenStreetMap. Elle ne s'affiche qu'avec votre accord.</p>
+    <button type="button" class="btn btn--primary" data-consent-enable="cartes">Afficher la carte</button>
+    <a href="cookies.html">En savoir plus</a>
+  </div>
+</div>'''
 
 def write(name, title, desc, body):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
@@ -518,7 +552,7 @@ opts = lambda xs: "".join(f'<option>{x}</option>' for x in xs)
 rdv = page_hero("Prendre rendez-vous", "Remplissez ce formulaire : notre équipe vous rappelle pour confirmer l'intervention.", P["hero2"], "Prendre rendez-vous") + f'''
 <section class="section section--soft">
   <div class="container" style="max-width:880px">
-    <div class="notice">{I("info")}<div><strong>Bon à savoir :</strong> l'envoi de ce formulaire ne vaut pas rendez-vous confirmé. Notre équipe vous contacte pour confirmer la date et l'heure. <strong>En cas d'urgence</strong>, appelez-nous directement au <a href="tel:{PHONE_TEL}">{PHONE}</a>.</div></div>
+    <div class="notice">{I("info")}<div><strong>Bon à savoir :</strong> l'envoi de ce formulaire ne vaut pas rendez-vous confirmé. Notre équipe vous contacte pour confirmer la date et l'heure. <strong>En cas d'urgence</strong>, appelez-nous directement au <a href="tel:{PHONE_TEL}">{PHONE}</a>. Voir aussi nos <a href="conditions-intervention.html">conditions d'intervention</a>.</div></div>
     <div class="form-card">
       <form data-form="rendez-vous" data-success="#rdv-ok" novalidate>
         <fieldset>
@@ -568,7 +602,7 @@ rdv = page_hero("Prendre rendez-vous", "Remplissez ce formulaire : notre équipe
           </div>
         </fieldset>
         <fieldset>
-          <label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire pour traiter la demande."> J'accepte que mes informations soient utilisées par JE SUIS VÉTO uniquement pour traiter ma demande et me recontacter.</label>
+          <label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire pour traiter la demande."> J'accepte que mes informations soient utilisées par JE SUIS VÉTO uniquement pour traiter ma demande et me recontacter, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label>
           <p class="field-error" data-error-for="consentement"></p>
         </fieldset>
         <div class="form-actions">
@@ -717,7 +751,7 @@ zones = page_hero("Zones d'intervention", "Les communes de Kinshasa où nos équ
       <div class="notice mt-2">{I("info")}<div><strong>Liste à confirmer :</strong> les zones affichées doivent correspondre aux communes réellement desservies par l'équipe.</div></div>
       <a href="rendez-vous.html" class="btn btn--primary">Demander une intervention</a>
     </div>
-    <iframe class="map-frame reveal" title="Carte de Kinshasa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=15.15%2C-4.50%2C15.45%2C-4.28&amp;layer=mapnik"></iframe>
+    {embed("https://www.openstreetmap.org/export/embed.html?bbox=15.15%2C-4.50%2C15.45%2C-4.28&amp;layer=mapnik", "Carte de Kinshasa", 420, "reveal")}
   </div>
 </section>
 <section class="section section--soft">
@@ -756,7 +790,7 @@ part = page_hero("Partenariats", "Travaillons ensemble pour la santé animale en
           <div><label for="p-tel">Téléphone <span class="req">*</span></label><input id="p-tel" name="telephone" data-label="Téléphone" type="tel" required data-msg="Indiquez un numéro valide."><p class="field-error" data-error-for="telephone"></p></div>
           <div class="full"><label for="p-mail">E-mail <span class="opt">(facultatif)</span></label><input id="p-mail" name="email" data-label="E-mail" type="email"></div>
           <div class="full"><label for="p-msg">Votre proposition <span class="req">*</span></label><textarea id="p-msg" name="message" data-label="Proposition" required></textarea><p class="field-error" data-error-for="message"></p></div>
-          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour traiter ma proposition.</label><p class="field-error" data-error-for="consentement"></p></div>
+          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour traiter ma proposition, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label><p class="field-error" data-error-for="consentement"></p></div>
         </div>
         <div class="form-actions mt-2"><button type="submit" class="btn btn--primary">{I("send")} Envoyer ma proposition</button></div>
       </form>
@@ -794,7 +828,7 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
           <div><label for="c-nom">Nom <span class="req">*</span></label><input id="c-nom" name="nom" data-label="Nom" autocomplete="name" required><p class="field-error" data-error-for="nom"></p></div>
           <div><label for="c-tel">Téléphone <span class="req">*</span></label><input id="c-tel" name="telephone" data-label="Téléphone" type="tel" required data-msg="Indiquez un numéro valide."><p class="field-error" data-error-for="telephone"></p></div>
           <div class="full"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" data-label="Message" required></textarea><p class="field-error" data-error-for="message"></p></div>
-          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour me répondre.</label><p class="field-error" data-error-for="consentement"></p></div>
+          <div class="full"><label class="consent"><input type="checkbox" name="consentement" required data-msg="Votre accord est nécessaire."> J'accepte que ces informations soient utilisées pour me répondre, conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</label><p class="field-error" data-error-for="consentement"></p></div>
         </div>
         <div class="form-actions mt-2"><button type="submit" class="btn btn--primary">{I("send")} Envoyer</button></div>
       </form>
@@ -815,7 +849,7 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
         </ul>
         <p class="muted" style="margin:1rem 0 0;font-size:.88rem"><em>Horaires à confirmer.</em></p>
       </div>
-      <iframe class="map-frame" style="height:300px" title="Carte de Kinshasa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=15.25%2C-4.35%2C15.35%2C-4.29&amp;layer=mapnik"></iframe>
+      {embed("https://www.openstreetmap.org/export/embed.html?bbox=15.25%2C-4.35%2C15.35%2C-4.29&amp;layer=mapnik", "Carte de Kinshasa", 300)}
       <div class="socials" style="margin-top:1.4rem">
         <a href="#" aria-label="Facebook" style="background:var(--green-700)">{I("fb")}</a>
         <a href="#" aria-label="Instagram" style="background:var(--green-700)">{I("ig")}</a>
@@ -827,6 +861,11 @@ contact = page_hero("Contact", "Une question, une demande ? Nous sommes joignabl
 </section>
 '''
 write("contact.html", "Contact — JE SUIS VÉTO", "Contactez JE SUIS VÉTO par téléphone, WhatsApp ou e-mail. Cabinet vétérinaire ambulant à Kinshasa.", contact)
+
+# pages légales, FAQ, plan du site, 404, sitemap, robots
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pages_legales
+pages_legales.build(dict(I=I, P=P, write=write, page_hero=page_hero, OUT=OUT, PHONE=PHONE, PHONE_TEL=PHONE_TEL, EMAIL=EMAIL))
 
 # favicon
 with open(os.path.join(OUT, "assets/img/favicon.svg"), "w") as f:

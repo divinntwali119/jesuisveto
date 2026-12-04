@@ -218,6 +218,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* ---------- Consentement aux cookies et contenus tiers ---------- */
+  const CONSENT_KEY = "jsv-consent";
+  const CONSENT_MAX_AGE = 180 * 24 * 3600 * 1000; // 6 mois
+  const banner = document.querySelector(".cookie-banner");
+  const readConsent = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (c && Date.now() - c.date < CONSENT_MAX_AGE) return c;
+    } catch { /* stockage indisponible */ }
+    return null;
+  };
+  const applyConsent = c => {
+    document.querySelectorAll(".embed[data-embed]").forEach(w => {
+      const f = w.querySelector("iframe");
+      if (c && c[w.dataset.embed]) {
+        if (!f.getAttribute("src")) f.src = f.dataset.src;
+        w.classList.add("is-loaded");
+      } else {
+        f.removeAttribute("src");
+        w.classList.remove("is-loaded");
+      }
+    });
+  };
+  const saveConsent = cats => {
+    const c = { date: Date.now(), cartes: !!cats.cartes };
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch { /* ignoré */ }
+    applyConsent(c);
+    if (banner) banner.hidden = true;
+  };
+  const openBanner = (showPrefs = false) => {
+    if (!banner) return;
+    const c = readConsent();
+    banner.querySelectorAll("[data-cookie-cat]").forEach(i => { i.checked = !!(c && c[i.dataset.cookieCat]); });
+    banner.querySelector(".cookie-prefs").hidden = !showPrefs;
+    banner.querySelector('[data-cookie="custom"]').hidden = showPrefs;
+    banner.querySelector('[data-cookie="save"]').hidden = !showPrefs;
+    banner.hidden = false;
+    banner.querySelector("button").focus();
+  };
+  if (banner) {
+    banner.querySelector('[data-cookie="accept"]').addEventListener("click", () => saveConsent({ cartes: true }));
+    banner.querySelector('[data-cookie="refuse"]').addEventListener("click", () => saveConsent({}));
+    banner.querySelector('[data-cookie="custom"]').addEventListener("click", () => openBanner(true));
+    banner.querySelector('[data-cookie="save"]').addEventListener("click", () => {
+      const cats = {};
+      banner.querySelectorAll("[data-cookie-cat]").forEach(i => { cats[i.dataset.cookieCat] = i.checked; });
+      saveConsent(cats);
+    });
+  }
+  document.querySelectorAll("[data-cookie-open]").forEach(b => b.addEventListener("click", () => openBanner(true)));
+  document.querySelectorAll("[data-consent-enable]").forEach(b => b.addEventListener("click", () => {
+    saveConsent({ ...(readConsent() || {}), [b.dataset.consentEnable]: true });
+  }));
+  const initialConsent = readConsent();
+  applyConsent(initialConsent);
+  if (!initialConsent && banner) banner.hidden = false;
+
   /* ---------- Apparition au défilement ---------- */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
