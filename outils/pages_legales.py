@@ -18,11 +18,22 @@ def build(ctx):
     tel = f'<a href="tel:{PHONE_TEL}">{PHONE}</a>'
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
+    def simple_head(title, lead, crumb):
+        """En-tête sobre (sans grande image) pour les pages pratiques et juridiques."""
+        return f'''<header class="doc-head">
+  <div class="container">
+    <nav class="post-crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span>{crumb}</nav>
+    <h1>{title}</h1>
+    <p class="doc-lead">{lead}</p>
+  </div>
+</header>
+'''
+
     def legal(name, title, lead, desc, sections, extra=""):
         toc = "".join(f'<li><a href="#{sid}">{h}</a></li>' for sid, h, _ in sections)
         body = "".join(f'<section id="{sid}"><h2>{h}</h2>{html}</section>' for sid, h, html in sections)
-        page = page_hero(title, lead, P["clinic"], title) + f'''
-<section class="section">
+        page = simple_head(title, lead, title) + f'''
+<section class="section doc-body">
   <div class="container legal-layout">
     <aside class="legal-toc" aria-label="Sommaire"><strong>Sommaire</strong><ol>{toc}</ol></aside>
     <article class="article legal">
@@ -259,8 +270,8 @@ def build(ctx):
     for group, items in FAQ:
         faq_html += f'<h2 class="faq-group">{group}</h2>'
         faq_html += "".join(f'<details class="faq-item"><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in items)
-    faq = page_hero("Questions fréquentes", "Les réponses aux questions qu'on nous pose le plus souvent.", P["puppy_run"], "FAQ") + f'''
-<section class="section">
+    faq = simple_head("Questions fréquentes", "Les réponses aux questions qu'on nous pose le plus souvent.", "FAQ") + f'''
+<section class="section doc-body">
   <div class="container" style="max-width:860px">
     {faq_html}
   </div>
@@ -276,7 +287,7 @@ def build(ctx):
         ("Ressources", [("conseils.html", "Conseils et actualités"), ("activites.html", "Nos activités"), ("faq.html", "Questions fréquentes"), ("contact.html", "Contact")]),
         ("Informations légales", [("mentions-legales.html", "Mentions légales"), ("cgu.html", "Conditions générales d'utilisation"), ("confidentialite.html", "Politique de confidentialité"), ("cookies.html", "Politique de cookies")]),
     ]
-    plan = page_hero("Plan du site", "Toutes les pages du site JE SUIS VÉTO.", P["clinic"], "Plan du site") + '<section class="section"><div class="container"><div class="grid grid-4">'
+    plan = simple_head("Plan du site", "Toutes les pages du site JE SUIS VÉTO.", "Plan du site") + '<section class="section doc-body"><div class="container"><div class="grid grid-4">'
     for g, links in groups:
         plan += f'<div class="sitemap-col"><h3>{g}</h3><ul class="sitemap-list">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links) + "</ul></div>"
     plan += "</div></div></section>"
