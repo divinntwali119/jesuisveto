@@ -121,7 +121,7 @@ ul { padding-left: 1.2em; }
 .nav .nav-cta, .nav-label, .nav-extra, .nav-head, .nav-backdrop { display: none; }
 .nav-toggle {
   display: none; position: relative; width: 44px; height: 44px; border: 0; border-radius: 12px;
-  background: var(--green-50); color: var(--green-800); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .nav-toggle span {
   position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: currentColor;
@@ -141,13 +141,13 @@ ul { padding-left: 1.2em; }
   }
   body.menu-open .nav-backdrop { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
   .nav {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 2;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 2;
     width: min(300px, 80%); background: #fff;
     flex-direction: column; align-items: stretch; gap: 0;
     padding: 0 0 calc(1.2rem + env(safe-area-inset-bottom));
     overflow-y: auto; overscroll-behavior: contain;
-    box-shadow: 10px 0 40px rgba(0,0,0,.18);
-    transform: translateX(-100%); visibility: hidden;
+    box-shadow: -10px 0 40px rgba(0,0,0,.18);
+    transform: translateX(100%); visibility: hidden;
     transition: transform .32s cubic-bezier(.32,.72,0,1), visibility 0s linear .32s;
   }
   .nav.is-open { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.32,.72,0,1), visibility 0s; }
@@ -201,7 +201,7 @@ ul { padding-left: 1.2em; }
 @media (min-width: 701px) and (max-width: 1320px) { .hero .container { padding-inline: 60px; } }
 .hero h1, .hero h2 { color: #fff; font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 900; margin-bottom: .4em; }
 .hero p { font-size: 1.1rem; color: rgba(255,255,255,.92); max-width: 480px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.6rem; }
 .hero-arrow {
   position: absolute; top: 50%; z-index: 3; transform: translateY(-50%);
   width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
@@ -1218,8 +1218,19 @@ a, button, label, summary, [role="button"], [data-wa] { touch-action: manipulati
 :focus:not(:focus-visible) { outline: none; }
 .btn:active, button:active, .svc-book:active, .wa-float:active, .nav-contact a:active { transform: scale(.97); transition-duration: .08s; }
 .cat-tile:active, .svc-card:active, .art-card:active, .member-card:active { transform: scale(.99); transition-duration: .1s; }
-@media (hover: none) {
-  .btn:not(.hero *):not(.page-hero *):not(.cookie-banner *):active::after { left: 0; width: 100%; height: 100%; background: var(--btn-fill); transition-duration: .15s; }
-  .btn:not(.hero *):not(.page-hero *):not(.cookie-banner *):active { color: var(--btn-hover-color); }
-  .nav > a:active { color: var(--green-700); background: var(--green-50); }
+/* Bouton touché/cliqué : le même remplissage que le survol, joué avant de changer de page */
+.btn:not(.hero *):not(.page-hero *):not(.cookie-banner *).is-pressed::after { left: 0; width: 100%; height: 100%; background: var(--btn-fill); transition-duration: .32s; }
+.btn:not(.hero *):not(.page-hero *):not(.cookie-banner *).is-pressed { color: var(--btn-hover-color); }
+.btn:not(.hero *):not(.page-hero *):not(.cookie-banner *).is-pressed::before { transform: translateX(4px); }
+.hero .btn.is-pressed, .page-hero .btn.is-pressed, .svc-book.is-pressed, .nav-contact a.is-pressed { transform: scale(.97); filter: brightness(.94); }
+.hero .btn--white.is-pressed { background: var(--green-50); }
+.hero .btn--outline.is-pressed { background: #fff; color: var(--green-800); }
+.nav > a.is-pressed { color: var(--green-700); background: var(--green-50); }
+
+/* Transition douce entre les pages */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main, #contenu { animation: page-in .38s cubic-bezier(.2,.7,.3,1) backwards; }
+body { transition: opacity .2s ease; }
+body.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { body.is-leaving { opacity: 1; } }
 }

@@ -114,7 +114,7 @@ def head(title, desc, active, page="index.html"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=49">
+<link rel="stylesheet" href="assets/css/style.css?v=51">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -240,7 +240,7 @@ def foot():
   </div>
 </div>
 <a data-wa class="wa-float" aria-label="Nous écrire sur WhatsApp">{I("wa")}</a>
-<script src="assets/js/main.js?v=33" defer></script>
+<script src="assets/js/main.js?v=34" defer></script>
 </body>
 </html>
 '''

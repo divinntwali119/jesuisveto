@@ -448,6 +448,46 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach(r => io.observe(r));
   } else reveals.forEach(r => r.classList.add("is-visible"));
 
+  /* ---------- Boutons : remplissage puis changement de page en douceur ---------- */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PRESSABLE = ".btn, .svc-book, .nav > a, .nav-contact a";
+  document.addEventListener("pointerdown", e => {
+    const el = e.target.closest(PRESSABLE);
+    if (!el) return;
+    el.classList.add("is-pressed");
+    const release = () => setTimeout(() => el.classList.remove("is-pressed"), 380);
+    el.addEventListener("pointerup", release, { once: true });
+    el.addEventListener("pointercancel", release, { once: true });
+  }, { passive: true });
+
+  const isInternalPage = a => {
+    if (!a || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-wa")) return false;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || /^(tel:|mailto:|https?:|\/\/)/i.test(href)) return false;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return false;
+    return !(url.pathname === location.pathname && url.hash);   // ancre sur la même page
+  };
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a");
+    if (!isInternalPage(a)) return;
+    e.preventDefault();
+    const pressed = a.matches(PRESSABLE);
+    if (pressed) a.classList.add("is-pressed");
+    const go = () => { location.href = a.href; };
+    if (reduce) return go();
+    setTimeout(() => document.body.classList.add("is-leaving"), pressed ? 220 : 0);
+    setTimeout(go, pressed ? 420 : 200);
+  });
+  // Retour arrière (cache du navigateur) : réafficher la page
+  window.addEventListener("pageshow", ev => {
+    if (ev.persisted) {
+      document.body.classList.remove("is-leaving");
+      document.querySelectorAll(".is-pressed").forEach(el => el.classList.remove("is-pressed"));
+    }
+  });
+
   /* ---------- Année du pied de page ---------- */
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 });
