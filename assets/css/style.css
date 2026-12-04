@@ -1234,3 +1234,22 @@ body { transition: opacity .2s ease; }
 body.is-leaving { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { body.is-leaving { opacity: 1; } }
 }
+
+/* ---------- Formulaires : pleine largeur et compacts sur téléphone ---------- */
+.form-grid > * { min-width: 0; }
+input, select, textarea { max-width: 100%; min-width: 0; }
+input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; min-height: 48px; display: block; }
+@media (max-width: 620px) {
+  .form-card { padding: 1.1rem .95rem 1.3rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(15,61,42,.08); margin-inline: -.6rem; }
+  fieldset { margin-bottom: 1.3rem; }
+  legend { font-size: 1rem; margin-bottom: .7rem; }
+  legend .n { width: 26px; height: 26px; font-size: .8rem; }
+  .form-grid { gap: .7rem; }
+  label { font-size: .85rem; margin-bottom: .25rem; }
+  input, select, textarea { padding: .62rem .8rem; }
+  textarea { min-height: 96px; }
+  .radio-group { gap: .45rem; }
+  .radio-group label { padding: .42rem .85rem; font-size: .85rem; }
+  .notice { padding: .8rem .9rem; font-size: .86rem; margin-bottom: 1.1rem; }
+  .form-actions .btn { width: 100%; justify-content: flex-start; }
+}
