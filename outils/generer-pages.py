@@ -79,7 +79,11 @@ NAV = [
 def logo():
     return f'<a href="index.html" class="logo" aria-label="JE SUIS VÉTO — accueil"><span class="logo-mark">{I("paw")}</span><span>JE SUIS <b>VÉTO</b></span></a>'
 
-def head(title, desc, active):
+DOMAIN = "https://www.votre-domaine.cd"   # À remplacer par le vrai domaine (aussi dans pages_legales.py)
+OG_IMAGE = f"{DOMAIN}/assets/img/partage.jpg?v=1"   # image créée par outils/generer-image-partage.py
+
+def head(title, desc, active, page="index.html"):
+    url = f"{DOMAIN}/{'' if page == 'index.html' else page}"
     nav = "".join(f'<a href="{h}"{" class=\"is-active\" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -88,10 +92,23 @@ def head(title, desc, active):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="JE SUIS VÉTO">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="{U(P['hero1'], 1200, 630)}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:secure_url" content="{OG_IMAGE}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JE SUIS VÉTO, vétérinaire à domicile à Kinshasa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{OG_IMAGE}">
 <meta name="theme-color" content="#1b7a4f">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,7 +262,7 @@ def embed(src, title, height=420, cls=""):
 def write(name, title, desc, body):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         active = {"article.html": "conseils.html", "fondateur.html": "equipe.html"}.get(name, name)
-        f.write(head(title, desc, active) + body + foot())
+        f.write(head(title, desc, active, name) + body + foot())
 
 # ------------------------------------------------------------------ données
 SERVICES = [
